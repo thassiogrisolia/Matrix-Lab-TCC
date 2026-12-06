@@ -64,3 +64,19 @@ body:has(#view[data-layout="scientific"]) .toolbar button{padding:6px 10px;font-
 @media(min-width:1000px) and (max-height:720px){#view[data-layout="scientific"]{padding:10px}#view[data-layout="scientific"] .card{padding:9px}#view[data-layout="scientific"] .scientific-plot{height:clamp(135px,27dvh,220px)}#view[data-layout="scientific"] .chart-card .scientific-plot{height:clamp(145px,36dvh,260px)}.race-row{min-height:28px}}
 @media(max-width:1000px){#view[data-layout="scientific"] .complexity-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.race-row{grid-template-columns:95px 85px minmax(0,1fr) 55px;gap:5px;font-size:12px}}
 @media(max-width:600px){body:has(#view[data-layout="scientific"]) main{padding:8px}.race-row{grid-template-columns:1fr auto auto;gap:4px;min-height:44px}.race-row .race-track{grid-column:1/-1;grid-row:2}.race-row .race-pct{grid-column:3;grid-row:1}.race-row .race-time{grid-column:2;grid-row:1}.scientific-chart-title{flex-wrap:wrap}.benchmark-tools{display:block}}
+
+/* V1.0.7 — persistent sidebar highlight and continuous race */
+nav{position:relative;isolation:isolate}
+nav .nav-indicator{position:absolute;z-index:-1;top:0;left:0;transform:translate(var(--nav-x,0px),var(--nav-y,0px));background:color-mix(in srgb,var(--accent) 13%,var(--panel));border:1px solid var(--accent);border-radius:8px;box-shadow:0 0 12px #35c7f430;pointer-events:none}
+nav.nav-ready .nav-indicator{transition:transform .34s cubic-bezier(.2,.75,.25,1),width .28s ease,height .28s ease}
+nav button{z-index:0;transition:color .24s ease,background .24s ease;transform:none!important}
+nav button.active{border-color:transparent;background:transparent;box-shadow:none}
+nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.race-controls #raceN{width:clamp(135px,28vw,420px);accent-color:var(--accent);padding:0}
+.race-controls output{min-width:45px;font-variant-numeric:tabular-nums}
+.race-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.race-kind{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:5px;white-space:nowrap}
+.race-kind[data-measured=true]{color:var(--accent)}
+.race-row .bar{transition:width 90ms linear}
+.race-note{display:block;margin-top:8px;color:var(--muted);font-size:11px!important}
+@media(prefers-reduced-motion:reduce){nav.nav-ready .nav-indicator,nav button,.race-row .bar{transition:none!important}}
