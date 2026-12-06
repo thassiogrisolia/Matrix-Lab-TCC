@@ -4,3 +4,15 @@ body:not(.light){--bg:#071320;--panel:#10243b;--line:#24435c;--accent:#35c7f4;ba
 
 /* V1.0.2 · banca compacta e expansível */
 .compact-committee{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.compact-committee .committee-card{display:block;margin:0;padding:0;overflow:hidden}.committee-summary{display:block;list-style:none;padding:16px;color:var(--ink);cursor:pointer}.committee-summary::-webkit-details-marker{display:none}.committee-summary::marker{content:''}.committee-summary:hover{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}.committee-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:12px}.compact-committee .person-head{min-height:92px;gap:12px}.compact-committee .portrait{width:86px;height:86px}.compact-committee .person-head h2{font-size:18px;line-height:1.24}.compact-committee .person-head p{font-size:13px}.committee-action{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:600}.committee-chevron{font-size:20px;line-height:1;transition:transform .18s}.committee-card[open] .committee-chevron{transform:rotate(180deg)}.committee-card[open]{border-color:var(--accent)}.open-label,.committee-card[open] .closed-label{display:none}.committee-card[open] .open-label{display:inline}.committee-expanded{padding:0 16px 16px;border-top:1px solid var(--line)}.committee-note{font-size:12px;margin-top:16px}@media(max-width:980px){.compact-committee{grid-template-columns:1fr}}@media(max-width:480px){.compact-committee .portrait{width:72px;height:72px}.compact-committee .person-head h2{font-size:16px}}
+
+/* V1.0.4 — retratos por fonte, controle independente do acordeão */
+.committee-wrap{position:relative;min-width:0;align-self:start}
+.compact-committee .portrait-frame{display:flex;flex-direction:column;align-items:center;gap:5px;width:108px;flex:0 0 108px;min-height:116px}
+.compact-committee .portrait-frame .portrait{width:86px;height:86px;object-fit:contain;background:var(--bg)}
+.portrait-origin{font-size:10px;line-height:1.2;text-align:center;color:var(--muted);overflow-wrap:anywhere}
+.person-label{min-width:0}
+.compact-committee .person-head{align-items:center;min-height:116px}
+.portrait-arrows{position:absolute;top:46px;left:9px;width:122px;display:flex;justify-content:space-between;pointer-events:none}
+.portrait-arrows button{pointer-events:auto;width:24px;height:30px;padding:0;line-height:1;font-size:24px;font-weight:700;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:7px;box-shadow:0 2px 8px #0004}
+.portrait-arrows button:hover,.portrait-arrows button:focus-visible{border-color:var(--accent);outline:1px solid var(--accent)}
+@media(max-width:480px){.compact-committee .portrait-frame{width:94px;flex-basis:94px}.compact-committee .portrait-frame .portrait{width:72px;height:72px}.portrait-arrows{width:108px;top:39px}}

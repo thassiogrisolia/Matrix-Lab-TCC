@@ -50,4 +50,24 @@ const committeePeople=[
     "source": "https://sigaa.unemat.br/sigaa/public/departamento/professores.jsf?id=663"
   }
 ];
-ML.add('Banca examinadora',v=>{v.innerHTML=ML.heading('Banca examinadora','Docentes da UNEMAT · Alto Araguaia · selecione um integrante para conhecer seu perfil completo')+'<div class="committee-grid compact-committee">'+committeePeople.map(p=>'<details class="card committee-card"><summary class="committee-summary"><div class="person-head"><img class="portrait" src="src/assets/committee/'+p.key+'.webp" alt="Retrato fornecido de '+p.name+'"><div><small class="role">'+p.role+'</small><h2>'+p.name+'</h2><p>'+p.title+'</p></div></div><span class="committee-action"><span class="closed-label">Ver perfil completo</span><span class="open-label">Recolher perfil</span><span class="committee-chevron" aria-hidden="true">⌄</span></span></summary><div class="committee-expanded"><div class="profile-info"><h3>Formação acadêmica</h3><p>'+p.form+'</p><h3>Experiência profissional</h3><p>'+p.work+'</p><h3>Áreas de atuação</h3><p>'+p.areas+'</p></div><div class="profile-links"><a href="https://lattes.cnpq.br/'+p.lattes+'" target="_blank" rel="noopener">Lattes</a><a href="https://www.linkedin.com/in/'+p.linkedin+'/" target="_blank" rel="noopener">LinkedIn</a><a href="'+p.source+'" target="_blank" rel="noopener">Fonte acadêmica</a>'+(p.orcid?'<a href="https://orcid.org/'+p.orcid+'" target="_blank" rel="noopener">ORCID</a>':'')+'</div></div></details>').join('')+'</div><p class="muted committee-note">Fotografias obtidas do Lattes nesta importação: Lucas, Wesley, Adriana, Elton. Demais retratos preservados conforme fornecimento anterior e autorização de republicação informada. Ano da licenciatura de Lucas omitido por divergência entre registros.</p>'});
+const committeePortraits={
+ lucas:[{file:'lucas.webp',source:'Lattes'},{file:'lucas-original.webp',source:'Foto fornecida'}],
+ wesley:[{file:'wesley.webp',source:'Lattes'}],
+ adriana:[{file:'adriana.webp',source:'Lattes'},{file:'adriana-original.webp',source:'LinkedIn (foto fornecida)'}],
+ elton:[{file:'elton.webp',source:'Lattes'},{file:'elton-original.webp',source:'Foto fornecida'}]
+};
+const portraitRoot='src/assets/committee/';
+ML.add('Banca examinadora',v=>{
+ v.innerHTML=ML.heading('Banca examinadora','Docentes da UNEMAT · Alto Araguaia · clique no cartão para conhecer o perfil completo')+'<div class="committee-grid compact-committee">'+committeePeople.map(p=>{
+  const photos=committeePortraits[p.key],photo=photos[0],multiple=photos.length>1;
+  return '<div class="committee-wrap" data-person="'+p.key+'"><details class="card committee-card"><summary class="committee-summary"><div class="person-head"><div class="portrait-frame"><img class="portrait" src="'+portraitRoot+photo.file+'" alt="Retrato de '+p.name+' — '+photo.source+'"><small class="portrait-origin">'+photo.source+'</small></div><div class="person-label"><small class="role">'+p.role+'</small><h2>'+p.name+'</h2><p>'+p.title+'</p></div></div><span class="committee-action"><span class="closed-label">Ver perfil completo</span><span class="open-label">Recolher perfil</span><span class="committee-chevron" aria-hidden="true">⌄</span></span></summary><div class="committee-expanded"><div class="profile-info"><h3>Formação acadêmica</h3><p>'+p.form+'</p><h3>Experiência profissional</h3><p>'+p.work+'</p><h3>Áreas de atuação</h3><p>'+p.areas+'</p></div><div class="profile-links"><a href="https://lattes.cnpq.br/'+p.lattes+'" target="_blank" rel="noopener">Lattes</a><a href="https://www.linkedin.com/in/'+p.linkedin+'/" target="_blank" rel="noopener">LinkedIn</a><a href="'+p.source+'" target="_blank" rel="noopener">Fonte acadêmica</a>'+(p.orcid?'<a href="https://orcid.org/'+p.orcid+'" target="_blank" rel="noopener">ORCID</a>':'')+'</div></div></details>'+(multiple?'<div class="portrait-arrows"><button type="button" class="portrait-prev" aria-label="Foto anterior de '+p.name+'" title="Foto anterior">‹</button><button type="button" class="portrait-next" aria-label="Próxima foto de '+p.name+'" title="Próxima foto">›</button></div>':'')+'</div>';
+ }).join('')+'</div><p class="muted committee-note">Retratos do Lattes importados para os quatro docentes. Use as setas para alternar entre imagens disponíveis. Fotos fornecidas anteriormente são mantidas como alternativas, sem atribuição ao LinkedIn quando a procedência não foi confirmada. O LinkedIn de Wesley apresentava avatar genérico. Ano da licenciatura de Lucas omitido por divergência entre registros.</p>';
+ v.querySelectorAll('.committee-wrap').forEach(w=>{
+  const person=committeePeople.find(p=>p.key===w.dataset.person),photos=committeePortraits[person.key];
+  if(photos.length<2)return;
+  let current=0;
+  const change=step=>{current=(current+step+photos.length)%photos.length;const photo=photos[current],image=w.querySelector('.portrait');image.src=portraitRoot+photo.file;image.alt='Retrato de '+person.name+' — '+photo.source;w.querySelector('.portrait-origin').textContent=photo.source;};
+  w.querySelector('.portrait-prev').onclick=()=>change(-1);
+  w.querySelector('.portrait-next').onclick=()=>change(1);
+ });
+});
