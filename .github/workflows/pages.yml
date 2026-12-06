@@ -5,24 +5,27 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      artifact_name: ${{ steps.package.outputs.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
-          find src -name '*.js' -exec node --check {} \;
+      - name: Test application and package static site
+        id: package
+        run: |
+          set -euo pipefail
+          find src -name '*.js' -print0 | xargs -0 -n1 node --check
           node tests/check.cjs
           npm install --no-save --no-package-lock playwright
           npx playwright install chromium --with-deps
@@ -31,12 +34,70 @@ jobs:
           cp index.html site/
           cp -r src site/
           printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
+          test -s site/index.html
+          test -z "$(find site -type l -o -type f -links +1)"
+          du -sh site
+          find site -type f | sort
+          echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: site
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/deploy-pages@v4
+          name: ${{ steps.package.outputs.name }}
+          retention-days: 7
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested artifact
+        uses: actions/deploy-pages@v5.0.1
         id: deployment
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
+      - name: Verify public revision
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://thassiogrisolia.github.io/Matrix-Lab-TCC/version.json"
+          for i in $(seq 1 15); do
+            actual="$(curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "$url?revision=$GITHUB_SHA&attempt=$i" | jq -r '.commit // empty' || true)"
+            echo "Public revision: ${actual:-unavailable}; expected: $GITHUB_SHA"
+            if [ "$actual" = "$GITHUB_SHA" ]; then exit 0; fi
+            sleep 4
+          done
+          echo "::error::Pages reported success, but public revision could not be confirmed."
+          exit 1
+      - name: Diagnose Pages status on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set +e
+          echo "Pages configuration (selected fields):"
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,build_type,html_url,source,public,https_enforced}'
+          echo "Deployment status for current SHA:"
+          gh api "repos/$GITHUB_REPOSITORY/pages/deployments/$GITHUB_SHA" --jq '{status,message,error,updated_at}'
+          echo "Legacy status endpoint (if supported):"
+          gh api "repos/$GITHUB_REPOSITORY/pages/deployment/status/$GITHUB_SHA" --jq '{status,message,error}'
+          echo "Previous deployment attempts:"
+          for sha in 5f3044c5500b3b88f3a94780651108929c8cf84c 14b5af68d4a6d495a663719e026cfab4b6eaf98e 1640c6fb809aa8be6e03f861c5cd539a3c069e17; do
+            echo "$sha"
+            gh api "repos/$GITHUB_REPOSITORY/pages/deployments/$sha" --jq '{status,message,error}'
+          done
+          echo "Artifact inventory:"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | {id,name,size_in_bytes,expired}'
+          echo "Current public revision:"
+          curl -fsSL --max-time 15 "https://thassiogrisolia.github.io/Matrix-Lab-TCC/version.json?diagnostic=$GITHUB_RUN_ID" || true
+          echo
+          echo "Diagnostic completed; original failure remains visible."
+          exit 0
