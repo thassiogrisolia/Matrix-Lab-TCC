@@ -1,2 +1,53 @@
 ML.add('Abertura',v=>{v.innerHTML=ML.heading('Eficiência Multilíngue em Cálculo Numérico','Uma análise comparativa de Rust, Julia e Elixir na multiplicação de matrizes')+'<div class="card"><h2>Thassio Arthur Grisolia Vaz e Silva</h2><p>Licenciatura Plena em Computação · UNEMAT</p><p>Orientador: Prof. Me. Lucas Kriesel Sperotto</p><p>Defesa · 07/12/2026</p></div><div class="cards"><div class="card"><div class="big">9</div>Configurações</div><div class="card"><div class="big">10</div>Dimensões</div><div class="card"><div class="big">3</div>Novas linguagens</div></div>'});
-ML.add('Banca examinadora',v=>{let people=[['LS','Lucas Kriesel Sperotto','Orientador','Mestre em Ciências — ITA (2013); Licenciado em Computação — UNEMAT.','Métodos numéricos, software e robótica educacional.','2335475405623609','sperotto'],['WT','Wesley Barbosa Thereza','Titular','Mestre em Ciência da Computação — UFSCar (2004); graduado pela PUC Goiás.','Sistemas distribuídos, redes e informática na educação.','5509610744649925','wesleythereza'],['AD','Adriana de Oliveira Dias','Titular','Doutora em Educação Matemática — PUC-SP; dissertação registrada em Matemática Aplicada — UNESP.','Formação de professores, GeoGebra e tecnologias educacionais.','1592264167514623','adriana-de-oliveira-dias-4b0256367'],['ER','Elton Ricelli Ferreira de Rezende','Suplente','Especialista em Redes e Sistemas Distribuídos — IFMT/UAB; Banco de Dados — UFG.','Banco de dados, arquitetura e redes.','9102409359799540','elton-ricelli-ferreira-de-rezende-b15580295']];v.innerHTML=ML.heading('Banca examinadora','Docentes da UNEMAT · dados profissionais do levantamento acadêmico fornecido')+'<div class="cards">'+people.map(p=>'<article class="card"><div class="avatar">'+p[0]+'</div><small>'+p[2]+'</small><h2>'+p[1]+'</h2><details><summary>Formação e atuação</summary><p>'+p[3]+'</p><p>'+p[4]+'</p><a href="https://lattes.cnpq.br/'+p[5]+'" target="_blank" rel="noopener">Lattes</a> · <a href="https://www.linkedin.com/in/'+p[6]+'/" target="_blank" rel="noopener">LinkedIn</a></details></article>').join('')+'</div><p class="muted">Retratos omitidos na versão pública enquanto não houver autorização de republicação. Currículos Lattes não conferidos diretamente nesta edição.</p>'});
+const committeePeople=[
+  {
+    "key": "lucas",
+    "name": "Prof. Me. Lucas Kriesel Sperotto",
+    "role": "Orientador · membro nato",
+    "title": "Mestre em Ciências — ITA",
+    "form": "Mestrado em Ciências e Tecnologias Espaciais pelo ITA (2013); Licenciatura em Computação pela UNEMAT, Alto Araguaia; técnico em Eletrotécnica pela Escola Estadual 25 de Julho, Ijuí.",
+    "work": "Professor da UNEMAT em Alto Araguaia. Em 2026/2, ministrou Algoritmos e Laboratório de Programação II e Introdução a Banco de Dados.",
+    "areas": "Métodos numéricos, desenvolvimento de software, robótica educacional e simulação de guias de onda por elementos finitos.",
+    "lattes": "2335475405623609",
+    "linkedin": "sperotto",
+    "source": "https://sigaa.unemat.br/sigaa/public/docente/portal.jsf?siape=252032002"
+  },
+  {
+    "key": "wesley",
+    "name": "Prof. Me. Wesley Barbosa Thereza",
+    "role": "Membro titular",
+    "title": "Mestre em Ciência da Computação — UFSCar",
+    "form": "Mestrado pela UFSCar (2004), com dissertação sobre especificação de aplicações multimídia com suporte à qualidade de serviço. Graduação em Ciência da Computação pela PUC Goiás (2001).",
+    "work": "Professor da UNEMAT em Alto Araguaia; coautor de trabalho sobre uso educacional de Shadow IT no ensino superior.",
+    "areas": "Sistemas distribuídos, redes de computadores, redes sem fio, multimídia, qualidade de serviço e informática na educação.",
+    "lattes": "5509610744649925",
+    "linkedin": "wesleythereza",
+    "source": "https://www.servidores.ufscar.br/spdi/Scriptlattes/DC-CCET/membro-2523715806470871.html"
+  },
+  {
+    "key": "adriana",
+    "name": "Profa. Dra. Adriana de Oliveira Dias",
+    "role": "Membro titular",
+    "title": "Doutora em Educação Matemática — PUC-SP",
+    "form": "Doutorado em Educação Matemática pela PUC-SP. A UNESP registra dissertação em Matemática Aplicada em seu nome. Graduação não confirmada.",
+    "work": "Professora da UNEMAT e docente permanente do PROFEDUCATEC, Alto Araguaia. Coordenou projetos de jogos educativos e robótica na escola pública e assumiu coordenação temporária do bacharelado em Ciência da Computação em 2023.",
+    "areas": "Formação de professores, recursos digitais no ensino de matemática e ciências, GeoGebra.",
+    "lattes": "1592264167514623",
+    "linkedin": "adriana-de-oliveira-dias-4b0256367",
+    "source": "https://sigaa.unemat.br/sigaa/public/programa/equipe.jsf?id=1279&lc=pt_BR",
+    "orcid": "0000-0002-9415-9500"
+  },
+  {
+    "key": "elton",
+    "name": "Prof. Esp. Elton Ricelli Ferreira de Rezende",
+    "role": "Membro suplente",
+    "title": "Especialista em Redes e Sistemas Distribuídos / Banco de Dados",
+    "form": "Especialização em Redes e Sistemas Distribuídos pelo IFMT/UAB (2018) e em Banco de Dados pela UFG (2015). Graduação em Tecnologia de Processamento de Dados pelas Faculdades Integradas Cândido Rondon (2004).",
+    "work": "Professor da UNEMAT em Alto Araguaia, com vínculo docente documentado para 2026. No LinkedIn, apresenta-se também como instrutor de nível superior de Informática no SENAI de Alto Araguaia.",
+    "areas": "Banco de dados, arquitetura de computadores, redes e sistemas distribuídos.",
+    "lattes": "9102409359799540",
+    "linkedin": "elton-ricelli-ferreira-de-rezende-b15580295",
+    "source": "https://sigaa.unemat.br/sigaa/public/departamento/professores.jsf?id=663"
+  }
+];
+ML.add('Banca examinadora',v=>{v.innerHTML=ML.heading('Banca examinadora','Docentes da UNEMAT · Alto Araguaia')+'<div class="committee-grid">'+committeePeople.map(p=>'<article class="card committee-card"><div class="person-head"><img class="portrait" src="src/assets/committee/'+p.key+'.webp" alt="Retrato fornecido de '+p.name+'"><div><small class="role">'+p.role+'</small><h2>'+p.name+'</h2><p>'+p.title+'</p></div></div><div class="profile-info"><h3>Formação acadêmica</h3><p>'+p.form+'</p><h3>Experiência profissional</h3><p>'+p.work+'</p><h3>Áreas de atuação</h3><p>'+p.areas+'</p></div><div class="profile-links"><a href="https://lattes.cnpq.br/'+p.lattes+'" target="_blank" rel="noopener">Lattes</a><a href="https://www.linkedin.com/in/'+p.linkedin+'/" target="_blank" rel="noopener">LinkedIn</a><a href="'+p.source+'" target="_blank" rel="noopener">Fonte acadêmica</a>'+(p.orcid?'<a href="https://orcid.org/'+p.orcid+'" target="_blank" rel="noopener">ORCID</a>':'')+'</div></article>').join('')+'</div><p class="muted">Fotografias fornecidas pelo autor, com autorização de republicação informada. Informações do levantamento profissional fornecido; currículos Lattes não conferidos diretamente. Ano da licenciatura de Lucas omitido por divergência entre registros.</p>'});
