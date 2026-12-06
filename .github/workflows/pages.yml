@@ -24,6 +24,9 @@ jobs:
       - run: |
           find src -name '*.js' -exec node --check {} \;
           node tests/check.cjs
+          npm install --no-save --no-package-lock playwright
+          npx playwright install chromium --with-deps
+          node tests/layout.cjs
           mkdir site
           cp index.html site/
           cp -r src site/
