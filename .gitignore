@@ -1,0 +1,8 @@
+node_modules/
+dist/
+site/
+*.log
+.env
+.env.*
+local-photos/
+DEFESA.lock
