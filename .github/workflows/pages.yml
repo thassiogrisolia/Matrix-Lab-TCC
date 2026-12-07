@@ -30,6 +30,7 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install chromium --with-deps
           node tests/layout.cjs
+          node tests/mobile.cjs
           mkdir site
           cp index.html site/
           cp -r src site/

@@ -38,3 +38,6 @@ Aplica a proposta A aprovada: instituição, título, identificação centraliza
 
 ## V1.0.23 — Sequência da defesa
 Os mesmos 14 módulos agora seguem cinco seções no menu: Contextualização, Fundamentação teórica, Metodologia experimental, Resultados e análise e Conclusão. Ordem única validada contra os módulos registrados; navegação anterior/próximo, teclado e animações mantidas.
+
+## V1.0.24 — Responsividade mobile
+Correções restritas ao modo mobile (até 760 px ou dispositivo touch/coarse até 1000 px). Matrizes empilhadas, seis marcos visíveis, navegação horizontal local, controles e perfis adaptados, gráficos/tabelas com rolagem contida. Testes Playwright percorrem os 14 módulos nos dois temas, com tamanhos de tela de 320 a 430 px e telefone em paisagem. Layout e dados desktop preservados.

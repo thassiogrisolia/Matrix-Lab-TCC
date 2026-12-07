@@ -18,6 +18,7 @@ function show(i){
  const initial=active<0;requested=next;const serial=++revision;
  stopTransition();buttons.forEach((b,j)=>{b.classList.toggle('active',j===requested);if(j===requested)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
  positionIndicator();if(initial)requestAnimationFrame(()=>nav.classList.add('nav-ready'));
+ if(matchMedia('(max-width:760px), (max-width:1000px) and (hover:none) and (pointer:coarse)').matches){const b=buttons[next],nr=nav.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.left<nr.left||br.right>nr.right)nav.scrollLeft+=br.left-nr.left-(nav.clientWidth-b.offsetWidth)/2;}
  ML.el('prev').disabled=next===0;ML.el('next').disabled=next===ML.modules.length-1;
  if(next===active)return;
  if(initial||motion.matches||typeof view.animate!=='function'){render(next);return;}
