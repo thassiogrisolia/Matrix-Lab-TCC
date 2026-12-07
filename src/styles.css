@@ -237,3 +237,11 @@ nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,tran
  .committee-session{padding:6px 0}
 }
 @media(max-width:600px){.hierarchy-committee{grid-template-columns:repeat(2,minmax(0,1fr))}.hierarchy-committee .committee-summary{padding:8px 5px}.hierarchy-committee .person-head h2{font-size:13px}.hierarchy-committee [data-person="elton"] .committee-summary{flex-wrap:wrap}.hierarchy-committee [data-person="elton"] .committee-action{margin-left:auto}.committee-session{flex-wrap:wrap;gap:8px}}
+
+/* V1.0.16 — closing follows the global theme; QR retains high contrast */
+.closing-panel{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.closing-panel small{color:var(--muted)}
+.closing-panel h2,.closing-link a{color:var(--accent)}
+.closing-panel .questions{color:var(--ink)}
+.closing-panel hr{border-top-color:var(--line)}
+.closing-panel .qr-link{background:#fff;border:1px solid var(--line)}
