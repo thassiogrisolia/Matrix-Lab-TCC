@@ -72,7 +72,17 @@ jobs:
           for i in $(seq 1 15); do
             actual="$(curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "$url?revision=$GITHUB_SHA&attempt=$i" | jq -r '.commit // empty' || true)"
             echo "Public revision: ${actual:-unavailable}; expected: $GITHUB_SHA"
-            if [ "$actual" = "$GITHUB_SHA" ]; then exit 0; fi
+            if [ "$actual" = "$GITHUB_SHA" ]; then
+              root="https://thassiogrisolia.github.io/Matrix-Lab-TCC"
+              html="$(curl -fsSL --max-time 10 "$root/?revision=$GITHUB_SHA&attempt=$i" || true)"
+              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.0.25" || true)"
+              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.0.25" || true)"
+              if grep -Fq 'src/styles.css?v=1.0.25' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
+                echo "Public versioned mobile CSS and JS verified."
+                exit 0
+              fi
+              echo "Public assets not yet verified."
+            fi
             sleep 4
           done
           echo "::error::Pages reported success, but public revision could not be confirmed."

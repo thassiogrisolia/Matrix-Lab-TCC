@@ -462,3 +462,53 @@ body:has(.academic-opening) main{gap:10px;padding:12px 18px 12px 8px}
  #view .hierarchy-committee{grid-template-columns:minmax(0,1fr)}
  #view .race-line-legend{gap:5px}
 }
+
+/* V1.0.25 — mobile navigation and genuinely fit-to-screen research/matrix layouts */
+.mobile-navigation{display:none}
+@media (max-width:760px), (max-width:1000px) and (hover:none) and (pointer:coarse){
+ aside{padding:10px 12px;position:sticky;top:0;z-index:10;background:var(--panel);box-shadow:0 3px 10px #0002}
+ aside header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ aside header b{font-size:17px}
+ aside header small{font-size:10px;text-align:right}
+ aside #nav{display:none}
+ aside>footer{display:none}
+ .mobile-navigation{display:block;margin-top:7px}
+ .mobile-navigation>label{display:block;color:var(--muted);font-size:10px;margin:0 0 3px}
+ .mobile-stage-controls{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:5px;align-items:center}
+ .mobile-stage-controls button{font-size:24px;line-height:1;padding:0;height:40px}
+ #mobile-stage{font-size:14px;font-weight:600;height:40px;width:100%;min-width:0;padding:6px}
+ #mobile-section{font-size:10px;margin-top:3px;color:var(--accent)}
+ .toolbar #progress{font-size:11px}
+ #view{scroll-margin-top:135px}
+ html{scroll-padding-top:135px}
+ /* A full vertical retigráfico, without duplicated controls or cut-off labels. */
+ #view .evolution-scroll{overflow:visible;padding:0 0 8px}
+ #view .evolution-track{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;width:100%;padding:0}
+ #view .evolution-rail{left:15px;right:auto;top:17px;bottom:17px;height:auto;width:5px}
+ #view .evolution-fill{height:var(--milestone-progress,0%);width:100%!important;transition:height .3s ease}
+ #view[data-layout="scientific"] .evolution-node{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;text-align:left;min-height:36px;padding:0 4px 0 0;width:100%;min-width:0}
+ #view .evolution-node .node-circle{flex:0 0 35px;height:35px;width:35px;position:relative}
+ #view .evolution-node .node-label{display:block;font-size:14px;line-height:1.2;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ #view .evolution-node.is-current .node-label{color:var(--accent);font-weight:700}
+ #view .evolution-cards{display:none}
+ #view[data-layout="scientific"] .evolution-detail{min-height:0;margin:4px 0}
+ /* All six columns stay inside the available content width, even on small phones. */
+ #view .matrix-lab{overflow:visible}
+ #view #mat{overflow:visible;width:100%;min-width:0}
+ #view .matrix-demo{--cell:clamp(28px,calc((100vw - 100px)/6),44px)!important;display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%;min-width:0}
+ #view .matrix-demo .matrix-block{width:100%;max-width:100%;min-width:0}
+ #view .matrix-demo .matrix input,#view .matrix-demo .matrix button{font-size:16px;min-width:0;width:var(--cell);height:var(--cell)}
+ #view .matrix-demo .matrix-c button{font-size:clamp(10px,3.4vw,15px)}
+ /* Show the entire plot by default instead of extending it beyond the screen. */
+ #view .scientific-plot,#view[data-layout="scientific"] .chart-card .scientific-plot,#view[data-layout="scientific"] #race-line-plot{overflow:visible;height:auto;min-width:0;max-width:100%;padding:0}
+ #view .scientific-plot svg{width:100%;min-width:0;max-width:100%;height:auto}
+ #view .scientific-plot::after{content:none}
+ #view .scientific-plot svg text{font-size:21px}
+ #view #chart svg text[y="257"]:nth-of-type(even),#view #race-line-plot svg text[y="266"]:nth-of-type(even){display:none}
+ #view #race-line-plot svg text[y="286"]{font-size:19px}
+ #view #race-line-plot svg text[y="17"]{font-size:19px}
+ #view #growth-chart svg text[y="237"]{font-size:23px}
+ #view .benchmark-table .scroll,#view>.scroll{max-width:100%;overflow-x:auto}
+}
+@media (max-width:360px){aside header small{font-size:9px}#mobile-stage{font-size:12px}.mobile-stage-controls{grid-template-columns:34px minmax(0,1fr) 34px}}
+@media (max-width:1000px) and (orientation:landscape) and (hover:none) and (pointer:coarse){aside{position:static}html{scroll-padding-top:0}}

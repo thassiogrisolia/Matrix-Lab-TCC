@@ -41,3 +41,6 @@ Os mesmos 14 módulos agora seguem cinco seções no menu: Contextualização, F
 
 ## V1.0.24 — Responsividade mobile
 Correções restritas ao modo mobile (até 760 px ou dispositivo touch/coarse até 1000 px). Matrizes empilhadas, seis marcos visíveis, navegação horizontal local, controles e perfis adaptados, gráficos/tabelas com rolagem contida. Testes Playwright percorrem os 14 módulos nos dois temas, com tamanhos de tela de 320 a 430 px e telefone em paisagem. Layout e dados desktop preservados.
+
+## V1.0.25 — Segunda revisão mobile
+Menu horizontal substituído por seletor nativo agrupado em cinco seções e botões anterior/próximo, com cabeçalho compacto. Linha do tempo vertical, matrizes empilhadas e gráficos completos na largura da tela; somente tabelas largas mantêm rolagem horizontal local. CSS e JS com URLs versionadas para evitar reaproveitamento de cache antigo. Testes reforçados para dimensões reais da viewport, conteúdo interno, interação e navegação mobile com animações normais; verificação de arquivos públicos após deploy. Desktop preservado.

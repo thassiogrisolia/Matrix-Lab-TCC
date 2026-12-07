@@ -15,7 +15,7 @@ ML.add('Evolução da pesquisa',v=>{
  const stages=ML.researchMilestones;
  v.innerHTML=ML.heading('Evolução da pesquisa','Selecione um marco para explorar suas informações.')+'<div class="card evolution-panel"><div class="evolution-scroll"><div class="evolution-track"><div class="evolution-rail"><div class="evolution-fill"></div></div>'+stages.map((s,i)=>'<button type="button" class="evolution-node" data-milestone="'+i+'" aria-label="Marco '+(i+1)+' · '+s[0]+'"><span class="node-circle">'+String(i+1).padStart(2,'0')+'</span><span class="node-label">'+s[0]+'</span></button>').join('')+'</div></div><div class="evolution-cards">'+stages.map((s,i)=>'<button type="button" class="evolution-choice" data-milestone="'+i+'">'+ML.researchIcon(s[3])+'<span>'+s[0]+'</span></button>').join('')+'</div><article class="card evolution-detail" aria-live="polite"><small id="milestone-number"></small><h2 id="milestone-name"></h2><b id="milestone-focus"></b><p id="milestone-description"></p></article></div>';
  const choose=i=>{
-  v.querySelector('.evolution-fill').style.width=(i/(stages.length-1)*100)+'%';
+  const progress=(i/(stages.length-1)*100)+'%';v.querySelector('.evolution-fill').style.width=progress;v.querySelector('.evolution-track').style.setProperty('--milestone-progress',progress);
   v.querySelectorAll('[data-milestone]').forEach(b=>{const n=+b.dataset.milestone;b.classList.toggle('is-current',n===i);b.classList.toggle('is-past',n<i);b.setAttribute('aria-pressed',String(n===i));});
   ML.el('milestone-number').textContent='MARCO '+String(i+1).padStart(2,'0');
   ML.el('milestone-name').textContent=stages[i][0];ML.el('milestone-focus').textContent=stages[i][1];ML.el('milestone-description').textContent=stages[i][2];
