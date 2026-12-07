@@ -53,3 +53,6 @@ Retirado o endereço de navegação por data da UFSCar, que não aponta para a d
 
 ## V1.0.28 — LinkedIn da banca
 Restaurados os quatro endereços profissionais anteriores, sem retirar Lattes ou fontes acadêmicas. Lucas e Elton encontrados em resultados públicos; Wesley e Adriana mantidos com indicação explícita de não revalidação. Nenhuma informação curricular adicional ou fotografia alterada.
+
+## V1.0.29 — Fotografia dos agradecimentos
+Substituído o retrato anteriormente editado por IA pela fotografia original do LinkedIn de Marcos fornecida pelo apresentador em 07/12/2026. Redimensionamento convencional de 400 × 400 para 180 × 180 WebP, sem alteração facial. Recorte circular por CSS, armazenamento local/offline, URL nova para evitar cache. Versão anterior preservada no histórico. O texto de agradecimento permanece inalterado.

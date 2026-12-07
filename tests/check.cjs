@@ -24,7 +24,7 @@ const complexitySource=fs.readFileSync('src/features/complexity.js','utf8');asse
 
 const thanks={innerHTML:''};assert.equal(ML.modules[12].name,'Agradecimentos');assert.equal(ML.modules[13].name,'Encerramento');ML.modules[12].render(thanks);assert(thanks.innerHTML.includes('Marcos Adriano Silva David'));assert(thanks.innerHTML.includes('incentivo diário'));assert(thanks.innerHTML.includes('github.com/MarcosAS3'));assert(thanks.innerHTML.includes('marcos-adriano-silva-david-66a5b6230'));assert(thanks.innerHTML.includes('Ver perfil completo'));console.log('Acknowledgments profile and order checked');
 
-assert(thanks.innerHTML.includes('ao fim dessa jornada'));const marcos=fs.readFileSync('src/assets/thanks/marcos.webp');assert.equal(marcos.toString('ascii',0,4),'RIFF');assert.equal(marcos.toString('ascii',8,12),'WEBP');assert.equal(marcos.readUInt32LE(4)+8,marcos.length);console.log('Approved acknowledgment portrait and wording checked');
+assert(thanks.innerHTML.includes('ao fim dessa jornada'));const marcos=fs.readFileSync('src/assets/thanks/marcos-linkedin.webp');assert.equal(marcos.toString('ascii',0,4),'RIFF');assert.equal(marcos.toString('ascii',8,12),'WEBP');assert.equal(marcos.readUInt32LE(4)+8,marcos.length);console.log('Approved acknowledgment portrait and wording checked');
 
 assert(opening.innerHTML.includes('4 linguagens iniciais'));assert(opening.innerHTML.includes('3 novas linguagens'));assert(opening.innerHTML.includes('<strong>7</strong> <span>linguagens</span>'));assert.equal((opening.innerHTML.match(/class="optimized-config"/g)||[]).length,2);assert(opening.innerHTML.includes('7 linguagens + 2 variantes'));console.log('Opening language/configuration distinction checked');
 
@@ -37,3 +37,5 @@ assert(!committeeView.innerHTML.includes('membro-2523715806470871'));assert(comm
 assert(!committeeView.innerHTML.includes('repositorio.ufscar.br/browse/dateissued'));assert(committeeView.innerHTML.includes('siape=108777004'));assert(committeeView.innerHTML.includes('5509610744649925'));console.log('Wesley: direct institutional profile retained; generic catalog removed');
 
 for(const slug of ['sperotto','wesleythereza','adriana-de-oliveira-dias-4b0256367','elton-ricelli-ferreira-de-rezende-b15580295'])assert(committeeView.innerHTML.includes('https://www.linkedin.com/in/'+slug+'/'));assert.equal((committeeView.innerHTML.match(/LinkedIn \(não revalidado\)/g)||[]).length,2);console.log('Four professional links restored; two explicitly unverified');
+
+assert(thanks.innerHTML.includes('src/assets/thanks/marcos-linkedin.webp'));assert(thanks.innerHTML.includes('Fotografia original do perfil do LinkedIn'));const portraitBytes=fs.readFileSync('src/assets/thanks/marcos-linkedin.webp');assert.equal(require('node:crypto').createHash('sha1').update('blob '+portraitBytes.length+'\0').update(portraitBytes).digest('hex'),'610321db6b52ddaa5b35c30d1c91a4628bfa2595');console.log('Original supplied LinkedIn portrait verified');
