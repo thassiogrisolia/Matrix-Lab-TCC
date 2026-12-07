@@ -171,3 +171,69 @@ nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,tran
 .speech-bubble p{font-size:13px;line-height:1.5;margin:5px 0 0}
 .speech-bubble[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#view[data-transition]{will-change:auto}}
+
+/* V1.0.13 — formal committee hierarchy, compact summary and expandable profiles */
+#view:has(.hierarchy-committee){padding:15px 22px}
+.committee-institution{text-align:center;border-bottom:1px solid var(--line);padding:2px 0 12px}
+.committee-institution small{font-size:11px;letter-spacing:.06em}
+.committee-institution h1{font-size:clamp(25px,2.5vw,36px);margin:6px 0;line-height:1.15}
+.committee-institution p{color:var(--muted);font-size:13px;margin:0}
+#view:has(.hierarchy-committee) .committee-actions{justify-content:flex-end;margin:6px 0;gap:6px}
+#view:has(.hierarchy-committee) .committee-actions button{font-size:11px;padding:4px 8px}
+.hierarchy-committee{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:1000px;margin:0 auto;align-items:start}
+.hierarchy-committee .committee-wrap[data-person="lucas"],.hierarchy-committee .committee-wrap[data-person="elton"]{grid-column:1/-1}
+.hierarchy-committee .committee-wrap{align-self:stretch}
+.hierarchy-committee .committee-card{background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+.hierarchy-committee .committee-card[open]{background:color-mix(in srgb,var(--panel) 70%,transparent);border-radius:10px}
+.hierarchy-committee .committee-summary{padding:10px 12px 7px;text-align:center}
+.hierarchy-committee .person-head{flex-direction:column;gap:5px;min-height:0}
+.hierarchy-committee .portrait-frame{width:100px;flex:0 0 auto;min-height:0;gap:3px}
+.hierarchy-committee .portrait-frame .portrait{width:74px;height:74px;object-fit:cover;object-position:center 35%;border-radius:50%;border:1px solid var(--line)}
+.hierarchy-committee .person-head h2{font-size:15px;line-height:1.25;margin:1px 0 4px;color:var(--ink)}
+.hierarchy-committee .role{font-size:12px;font-weight:500;color:var(--muted)}
+.hierarchy-committee .person-head p{font-size:12px;line-height:1.35;margin:3px 0 0}
+.hierarchy-committee .committee-action{justify-content:center;gap:6px;border:0;margin:3px 0 0;padding:2px 0;font-size:11px;font-weight:500}
+.hierarchy-committee .committee-chevron{font-size:15px}
+.hierarchy-committee [data-person="lucas"] .portrait-frame .portrait{width:91px;height:91px}
+.hierarchy-committee [data-person="lucas"] .person-head h2{font-size:21px}
+.hierarchy-committee [data-person="lucas"] .portrait-arrows,.hierarchy-committee [data-person="adriana"] .portrait-arrows{left:50%;transform:translateX(-50%);top:36px;width:112px}
+.hierarchy-committee [data-person="lucas"] .portrait-arrows{top:43px;width:132px}
+.hierarchy-committee .portrait-arrows button{width:21px;height:24px;font-size:19px;border-radius:6px}
+.hierarchy-committee [data-person="elton"] .committee-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:10px 12px}
+.hierarchy-committee [data-person="elton"] .person-head{flex-direction:row;gap:12px;text-align:left}
+.hierarchy-committee [data-person="elton"] .portrait-frame{width:82px}
+.hierarchy-committee [data-person="elton"] .portrait-frame .portrait{width:60px;height:60px}
+.hierarchy-committee [data-person="elton"] .portrait-arrows{left:11px;top:27px;width:84px}
+.hierarchy-committee [data-person="elton"] .committee-action{flex-shrink:0}
+.hierarchy-committee .committee-expanded{text-align:left;padding:4px 16px 12px}
+.hierarchy-committee .profile-info h3{margin-top:10px}
+.hierarchy-committee .profile-info p{font-size:13px}
+.hierarchy-committee .profile-links{padding-top:10px}
+.committee-session{display:flex;justify-content:center;gap:16px;color:var(--ink);font-size:12px;font-weight:600;padding:9px 0}
+.committee-sources{font-size:10px;text-align:center;margin:0}
+.committee-sources .committee-note{font-size:11px;text-align:left;margin:6px 0}
+@media(min-width:1000px) and (max-height:720px){
+ body:has(.hierarchy-committee) main{padding:10px 18px 10px 8px;gap:7px}
+ #view:has(.hierarchy-committee){padding:9px 16px}
+ .committee-institution{padding:0 0 7px}
+ .committee-institution h1{font-size:27px;margin:3px 0}
+ #view:has(.hierarchy-committee) .committee-actions{margin:3px 0}
+ .hierarchy-committee .committee-summary{padding:5px 8px 3px}
+ .hierarchy-committee .person-head{gap:3px}
+ .hierarchy-committee .portrait-frame .portrait{width:58px;height:58px}
+ .hierarchy-committee [data-person="lucas"] .portrait-frame .portrait{width:70px;height:70px}
+ .hierarchy-committee [data-person="lucas"] .person-head h2{font-size:18px}
+ .hierarchy-committee .person-head h2{font-size:14px;margin:0 0 2px}
+ .hierarchy-committee .person-head p{margin:2px 0 0;font-size:11px}
+ .hierarchy-committee .role{font-size:11px}
+ .hierarchy-committee .portrait-origin{font-size:9px}
+ .hierarchy-committee .committee-action{margin:1px 0;padding:0}
+ .hierarchy-committee [data-person="lucas"] .portrait-arrows{top:28px;width:110px}
+ .hierarchy-committee [data-person="adriana"] .portrait-arrows{top:24px;width:96px}
+ .hierarchy-committee [data-person="elton"] .committee-summary{padding:5px 8px}
+ .hierarchy-committee [data-person="elton"] .portrait-frame .portrait{width:49px;height:49px}
+ .hierarchy-committee [data-person="elton"] .portrait-frame{width:72px}
+ .hierarchy-committee [data-person="elton"] .portrait-arrows{top:18px;left:8px;width:72px}
+ .committee-session{padding:6px 0}
+}
+@media(max-width:600px){.hierarchy-committee{grid-template-columns:repeat(2,minmax(0,1fr))}.hierarchy-committee .committee-summary{padding:8px 5px}.hierarchy-committee .person-head h2{font-size:13px}.hierarchy-committee [data-person="elton"] .committee-summary{flex-wrap:wrap}.hierarchy-committee [data-person="elton"] .committee-action{margin-left:auto}.committee-session{flex-wrap:wrap;gap:8px}}

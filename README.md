@@ -14,3 +14,6 @@ Substitui o terminal didático por consulta offline aos 90 registros agregados d
 
 ## V1.0.12 — Apresentação
 Balão de fala recolhível no Scientific Replay e transição de saída/entrada ancorada no item selecionado, com cancelamento de cliques superpostos e suporte a movimento reduzido. Os dados experimentais permanecem inalterados.
+
+## V1.0.13 — Banca examinadora
+Hierarquia institucional: orientador centralizado, titulares lado a lado e suplente horizontal. Perfis e retratos preservados; seleção individual em acordeão e controles para expandir/recolher todos. Nota de apresentação do Scientific Replay redigida como observação acadêmica.
