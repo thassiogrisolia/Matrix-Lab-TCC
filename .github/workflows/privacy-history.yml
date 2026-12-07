@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   rewrite:
-    if: github.event.head_commit.message == 'Privacy maintenance: authorize one-time email-only history rewrite'
+    if: >-
+      github.event.head_commit.message == 'Privacy maintenance: execute verified email-only rewrite'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +33,7 @@ jobs:
           root = '3388b027d067bb7267448954d3b7492caf879040'
           original_head = '267302293f281fd9eaa9fd0fb9085c15a4f46992'
           commits = git('rev-list','--reverse','--topo-order',head).decode().splitlines()
-          ensure(len(commits) == 41 and commits[0] == root and commits[-2] == original_head, 'Unexpected commit sequence; no remote change')
+          ensure(len(commits) == 42 and commits[0] == root and commits[-3] == original_head and commits[-2] == '43d8ac70bc2536e957f5deceefaa58adc930552d', 'Unexpected commit sequence; no remote change')
           def split_commit(sha):
               raw = git('cat-file','commit',sha)
               header, sep, message = raw.partition(b'\n\n')
@@ -97,11 +98,11 @@ jobs:
               mapping[sha] = rewritten
           ensure(affected==37 and substitutions==73 and removed_signatures==1, 'Unexpected rewrite counts; no remote change')
           rewritten_head = mapping[head]
-          ensure(git('rev-list','--count',rewritten_head).strip()==b'41','Commit count changed')
+          ensure(git('rev-list','--count',rewritten_head).strip()==b'42','Commit count changed')
           ensure(git('diff','--name-only',head,rewritten_head)==b'', 'Current files changed')
           remote = git('ls-remote','origin','refs/heads/main').decode().split()
           ensure(len(remote)==2 and remote[0]==head, 'Remote branch moved; no remote change')
-          print('Verified: 41 commits, identical trees and messages, original author/committer names and timestamps; 37 commits with private email corrected; one invalidated signature removed.', flush=True)
+          print('Verified: 42 commits, identical trees and messages, original author/committer names and timestamps; 37 commits with private email corrected; one invalidated signature removed.', flush=True)
           try:
               git('push','--force-with-lease=refs/heads/main:'+head,'origin',rewritten_head+':refs/heads/main')
           except subprocess.CalledProcessError:
