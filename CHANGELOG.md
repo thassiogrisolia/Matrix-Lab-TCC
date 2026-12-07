@@ -1,5 +1,10 @@
 # Histórico de versões — Matrix Lab
 
+## Manutenção de privacidade Git (07/12/2026)
+
+- Substituição de endereço pessoal por endereço privado do GitHub nos metadados de autoria e confirmação dos commits históricos do mantenedor. A reescrita alterou os identificadores dos commits e invalidou uma assinatura anterior, sem alterar o conteúdo, as mensagens, os nomes ou as datas originais. A equivalência das árvores de arquivos e dos metadados preservados foi verificada antes e depois da atualização remota.
+- Remoção da rotina temporária de manutenção. A proteção de e-mail nas publicações futuras permanece ativa. Cópias e referências antigas externas não são apagadas automaticamente pela reescrita.
+
 ## V1.1.1 — Transparência ética e proteção de novas contribuições (07/12/2026)
 
 - Identificação expressa do ChatGPT (OpenAI), distinção entre assistência à plataforma e à preparação da monografia, com preservação da autoria e da proveniência científica.
