@@ -11,3 +11,6 @@ Quatro fotos importadas do Lattes, com arquivos anteriores preservados como `*-o
 
 ## V1.0.11 — Scientific Replay
 Substitui o terminal didático por consulta offline aos 90 registros agregados dos nove CSVs originais em `out/teste_thassio_final/`, revisão 1a4c4e7927cb8d524d198a7c7b962eee5d38181b de Lucas-Sperotto/matrix-multiplication-benchmark. A revisão de código indicada no manifesto é 6cf7c2534d7de638891d5b26433f6d3454f2ab8d. Cópias originais, manifesto, dados do sistema e licença estão em `src/assets/replay/`; dados também embutidos para funcionamento file://. Comandos extraídos do script original, não logs. TDM zero no CSV de Java/Python/Julia/Elixir é apresentado como não medido. Gráficos anteriores continuam com valores arredondados da monografia; não foram alterados nesta versão. Não são geradas repetições individuais nem novos benchmarks.
+
+## V1.0.12 — Apresentação
+Balão de fala recolhível no Scientific Replay e transição de saída/entrada ancorada no item selecionado, com cancelamento de cliques superpostos e suporte a movimento reduzido. Os dados experimentais permanecem inalterados.
