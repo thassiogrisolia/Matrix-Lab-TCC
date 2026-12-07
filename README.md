@@ -8,3 +8,6 @@ Após publicação no Pages, clone o repositório em C:\Matrix_Lab_TCC\Aplicacao
 
 ## V1.0.4 — Retratos da banca
 Quatro fotos importadas do Lattes, com arquivos anteriores preservados como `*-original.webp`. O carrossel mostra Lattes primeiro e permite alternar quando existe uma alternativa: Adriana (LinkedIn informado no levantamento), Lucas e Elton (foto fornecida, origem não confirmada). Wesley tem uma única foto de perfil exibida; o retrato anterior de capa permanece arquivado. Nenhuma imagem depende de internet durante a apresentação.
+
+## V1.0.11 — Scientific Replay
+Substitui o terminal didático por consulta offline aos 90 registros agregados dos nove CSVs originais em `out/teste_thassio_final/`, revisão 1a4c4e7927cb8d524d198a7c7b962eee5d38181b de Lucas-Sperotto/matrix-multiplication-benchmark. A revisão de código indicada no manifesto é 6cf7c2534d7de638891d5b26433f6d3454f2ab8d. Cópias originais, manifesto, dados do sistema e licença estão em `src/assets/replay/`; dados também embutidos para funcionamento file://. Comandos extraídos do script original, não logs. TDM zero no CSV de Java/Python/Julia/Elixir é apresentado como não medido. Gráficos anteriores continuam com valores arredondados da monografia; não foram alterados nesta versão. Não são geradas repetições individuais nem novos benchmarks.

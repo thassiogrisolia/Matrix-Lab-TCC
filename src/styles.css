@@ -145,3 +145,16 @@ nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,tran
 .terminal-disclaimer{font-size:11px;color:var(--muted);line-height:1.4;margin:8px 0 0}
 @media(min-width:1000px) and (max-height:720px){#view[data-layout="scientific"] .architecture-tabs button{padding:4px 8px}.architecture-flow{margin:5px auto}.architecture-step{min-height:27px;padding:4px 32px}.architecture-explanation{padding-top:6px}.architecture-explanation p{font-size:12px}.demo-matrices{max-width:480px;margin:7px auto}.demo-matrix span{padding:1px}.terminal-log{min-height:83px;max-height:115px}.terminal-top{padding:5px 9px}}
 @media(max-width:650px){.demo-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-matrices{gap:5px}.demo-matrix span{font-size:10px}.terminal-controls label{width:100%}}
+
+/* V1.0.11 — compact historical replay */
+.replay-context{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin:5px 0 10px;line-height:1.45}
+.replay-context b{color:var(--ink)}
+.replay-panel .terminal-log{min-height:105px;max-height:135px}
+.replay-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.replay-metrics>div{background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:8px;min-width:0}
+.replay-metrics b{color:var(--accent);font-size:clamp(16px,1.8vw,25px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.replay-ops,.replay-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:8px 0}
+.replay-ops b{color:var(--accent);font-variant-numeric:tabular-nums}
+.replay-links span{color:var(--muted)}
+.replay-details{font-size:12px;margin:6px 0}.replay-details pre{font-size:12px;line-height:1.5;background:var(--bg);padding:9px;border-radius:8px}.replay-details code{overflow-wrap:anywhere}.replay-details p{margin:5px 0}
+@media(max-width:550px){.replay-metrics{grid-template-columns:1fr}.replay-context{display:block}.replay-context span{display:block}}
