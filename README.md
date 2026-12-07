@@ -50,3 +50,6 @@ Perfis institucionais conferidos individualmente. Corrigido o link atribuído a 
 
 ## V1.0.27 — Fonte de Wesley
 Retirado o endereço de navegação por data da UFSCar, que não aponta para a dissertação individual. Mantidos perfil pessoal SIGAA (108777004) e identificador Lattes (5509610744649925). Título da dissertação e orientação corroborados pelo registro bibliográfico da UFSCar, sem adicionar URL individual não confirmada. Retrato atual de Marcos preservado até obtenção da fotografia original do LinkedIn.
+
+## V1.0.28 — LinkedIn da banca
+Restaurados os quatro endereços profissionais anteriores, sem retirar Lattes ou fontes acadêmicas. Lucas e Elton encontrados em resultados públicos; Wesley e Adriana mantidos com indicação explícita de não revalidação. Nenhuma informação curricular adicional ou fotografia alterada.
