@@ -56,3 +56,6 @@ Restaurados os quatro endereços profissionais anteriores, sem retirar Lattes ou
 
 ## V1.0.29 — Fotografia dos agradecimentos
 Substituído o retrato anteriormente editado por IA pela fotografia original do LinkedIn de Marcos fornecida pelo apresentador em 07/12/2026. Redimensionamento convencional de 400 × 400 para 180 × 180 WebP, sem alteração facial. Recorte circular por CSS, armazenamento local/offline, URL nova para evitar cache. Versão anterior preservada no histórico. O texto de agradecimento permanece inalterado.
+
+## V1.0.30 — Retrato do discente e LLVM
+Foto original fornecida pelo discente, recortada de (0,290) a (500,790) e redimensionada para WebP 180 × 180 sem reconstrução facial. Inserida na abertura no cartão circular já existente, com funcionamento offline. Todas as três ocorrências de LLVM na interface de arquitetura receberam a explicação completa solicitada. Testes de integridade da fotografia, carregamento desktop/mobile e terminologia. Preservados os resultados científicos, demais fotografias e módulos.
