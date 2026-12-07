@@ -20,3 +20,6 @@ Hierarquia institucional: orientador centralizado, titulares lado a lado e suple
 
 ## V1.0.14 — Observação
 Remove o título interno do balão de observação, preservando o texto e o botão de mostrar/ocultar.
+
+## V1.0.17 — Agradecimentos
+Etapa independente antes do encerramento, com reconhecimento a Marcos Adriano Silva David, perfil expansível, LinkedIn público, GitHub associado à autoria no repositório acadêmico e referência à monografia. Retrato ainda não confirmado; iniciais provisórias. Mantém funcionamento offline.
