@@ -2,7 +2,13 @@ let active=-1,requested=-1,transition=null,revision=0;
 const nav=ML.el('nav'),view=ML.el('view'),buttons=[];
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const indicator=document.createElement('div');indicator.className='nav-indicator';indicator.setAttribute('aria-hidden','true');nav.append(indicator);
-ML.modules.forEach((m,j)=>{const b=document.createElement('button');b.textContent=String(j+1).padStart(2,'0')+' · '+m.name;b.onclick=()=>show(j);nav.append(b);buttons.push(b);});
+ML.orderPresentation();
+nav.setAttribute('aria-label','Etapas da defesa');
+let stage=0;
+for(const group of ML.presentationSections){
+ const label=document.createElement('div');label.className='nav-section-label';label.textContent=group.title;label.id='nav-section-'+stage;nav.append(label);
+ for(const name of group.modules){const j=stage++;const b=document.createElement('button');b.textContent=String(j+1).padStart(2,'0')+' · '+name;b.setAttribute('aria-describedby',label.id);b.onclick=()=>show(j);nav.append(b);buttons.push(b);}
+}
 function positionIndicator(){if(requested<0)return;const b=buttons[requested];indicator.style.setProperty('--nav-x',b.offsetLeft+'px');indicator.style.setProperty('--nav-y',b.offsetTop+'px');indicator.style.width=b.offsetWidth+'px';indicator.style.height=b.offsetHeight+'px';}
 function stopTransition(){if(transition){transition.cancel();transition=null;}view.removeAttribute('data-transition');}
 function render(i){if(ML.cleanup){ML.cleanup();ML.cleanup=null;}active=i;ML.el('progress').textContent='Etapa '+(active+1)+' / '+ML.modules.length+' · '+ML.modules[active].name;view.dataset.layout=['Complexidade','Gráficos científicos','Corrida e ranking','Evolução da pesquisa','Arquitetura interativa','Scientific Replay'].includes(ML.modules[active].name)?'scientific':'standard';ML.modules[active].render(view);window.scrollTo(0,0);}

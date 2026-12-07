@@ -35,3 +35,6 @@ Alterna entre barras de velocidade relativa e linhas animadas de TCS em segundos
 
 ## V1.0.22 — Abertura institucional
 Aplica a proposta A aprovada: instituição, título, identificação centralizada do discente, contribuição científica e indicadores 7/9/10. Retrato circular reservado (sem foto artificial). Configurações e dimensões completas permanecem consultáveis. Temas claro e escuro preservados.
+
+## V1.0.23 — Sequência da defesa
+Os mesmos 14 módulos agora seguem cinco seções no menu: Contextualização, Fundamentação teórica, Metodologia experimental, Resultados e análise e Conclusão. Ordem única validada contra os módulos registrados; navegação anterior/próximo, teclado e animações mantidas.
