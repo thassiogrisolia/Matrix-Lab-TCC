@@ -1,7 +1,7 @@
 # Matrix Lab — Defesa de TCC
 UNEMAT · Thassio Arthur Grisolia Vaz e Silva.
 
-Aplicação modular estática, sem bibliotecas externas. Abra index.html diretamente, inclusive offline. Branch única main. O GitHub Pages só publica depois dos testes. Os dados TCS e TAM são transcrições arredondadas das tabelas 4–7 da monografia, ainda não reconciliadas com CSVs brutos. TDM não incluído por ausência da série completa. Retratos fornecidos pelo autor, com autorização de republicação informada, armazenados localmente em src/assets/committee para uso offline.
+Aplicação modular estática, sem bibliotecas externas. Abra index.html diretamente, inclusive offline. Branch única main. O GitHub Pages só publica depois dos testes. Os dados TCS e TAM correspondem às tabelas 4–7 da monografia e foram reconciliados com os CSVs originais em 07/12/2026. O Scientific Replay apresenta TDM apenas quando medido. Retratos fornecidos pelo autor, com autorização de republicação informada, armazenados localmente em src/assets/committee para uso offline.
 
 ## Windows
 Após publicação no Pages, clone o repositório em C:\Matrix_Lab_TCC\Aplicacao e execute Sync\install.ps1. O sincronizador verifica a revisão publicada a cada 30 s, atualiza apenas por fast-forward com árvore limpa e registra a revisão anterior. O arquivo C:\Matrix_Lab_TCC\Sync\DEFESA.lock pausa atualizações. Remova-o para retomar. Abra index.html; recarregue a página manualmente após atualização. Logs em Logs. Para congelar a versão, pare também a tarefa MatrixLabSync antes da apresentação. Não há execução de benchmarks ao vivo.
@@ -44,3 +44,6 @@ Correções restritas ao modo mobile (até 760 px ou dispositivo touch/coarse at
 
 ## V1.0.25 — Segunda revisão mobile
 Menu horizontal substituído por seletor nativo agrupado em cinco seções e botões anterior/próximo, com cabeçalho compacto. Linha do tempo vertical, matrizes empilhadas e gráficos completos na largura da tela; somente tabelas largas mantêm rolagem horizontal local. CSS e JS com URLs versionadas para evitar reaproveitamento de cache antigo. Testes reforçados para dimensões reais da viewport, conteúdo interno, interação e navegação mobile com animações normais; verificação de arquivos públicos após deploy. Desktop preservado.
+
+## V1.0.26 — Auditoria de fontes e dados
+Perfis institucionais conferidos individualmente. Corrigido o link atribuído a Wesley; fontes complementares de Lucas e Adriana identificadas; Elton tem cadastro institucional e portal individual indisponível na consulta. Links profissionais não confirmados omitidos. Monografias de David e Silva consultadas. Os nove CSVs embutidos coincidem byte a byte com os arquivos na revisão 1a4c4e7927cb8d524d198a7c7b962eee5d38181b; manifesto e system_info coincidem em conteúdo JSON. O script na revisão 6cf7c2534d7de638891d5b26433f6d3454f2ab8d foi localizado. 90 pares TCS/TAM reconciliados: erros absolutos máximos 0,0005 s e 0,000489 ms. TDM medido em 50 registros; ausente em 40. Nenhum resultado alterado. Não há verificação de repetições individuais, nem validação integral dos currículos Lattes, nem revisão exaustiva das referências bibliográficas de toda a monografia.
