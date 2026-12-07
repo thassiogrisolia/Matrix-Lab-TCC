@@ -19,3 +19,5 @@ assert.deepEqual([...new Set(Object.keys(ML.TCS).map(k=>k.replace(/ -O3$/,'')))]
 assert(fs.readFileSync('src/features/terminal.js','utf8').includes('id="speech-bubble"'));assert(fs.readFileSync('src/app.js','utf8').includes('serial!==revision'));console.log('Speech bubble and cancellable transition contracts checked');
 
 assert(committeeView.innerHTML.includes('hierarchy-committee'));assert(committeeView.innerHTML.includes('19h — Brasília'));assert(committeeView.innerHTML.includes('UNIVERSIDADE DO ESTADO DE MATO GROSSO'));assert(!fs.readFileSync('src/features/terminal.js','utf8').includes('Observação para a apresentação'));assert(fs.readFileSync('src/features/terminal.js','utf8').includes('Mostrar observação'));assert(!fs.readFileSync('src/features/terminal.js','utf8').includes('fala sugerida'));console.log('Formal committee hierarchy and academic observation contracts checked');
+
+const complexitySource=fs.readFileSync('src/features/complexity.js','utf8');assert(complexitySource.includes('N é o número de linhas e de colunas'));assert(complexitySource.includes('Referência (100%): matriz 3.000 × 3.000'));console.log('Matrix dimension terminology checked');
