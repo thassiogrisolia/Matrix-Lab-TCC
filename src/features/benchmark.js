@@ -8,8 +8,31 @@ ML.raceAt=n=>{
  const hi=ML.N.findIndex(x=>x>n),lo=hi-1,weight=(n-ML.N[lo])/(ML.N[hi]-ML.N[lo]);
  return {measured:false,rank:Object.entries(ML.TCS).map(([key,t])=>[key,t[lo]+(t[hi]-t[lo])*weight]).sort((a,b)=>a[1]-b[1])};
 };
+// Historical points plus the current interpolated endpoint. Never extrapolate.
+ML.raceHistory=(key,n)=>{
+ n=Math.max(ML.N[0],Math.min(ML.N.at(-1),n));
+ const data=ML.TCS[key],points=ML.N.flatMap((x,i)=>x<=n?[{n:x,t:data[i],measured:true}]:[]);
+ if(points.at(-1).n<n)points.push({n,t:ML.raceAt(n).rank.find(([k])=>k===key)[1],measured:false});
+ return points;
+};
+ML.raceLineSvg=(n,log)=>{
+ const keys=Object.keys(ML.TCS),values=Object.values(ML.TCS).flat(),lo=log?Math.floor(Math.log10(Math.min(...values))):0,hi=log?Math.ceil(Math.log10(Math.max(...values))):Math.ceil(Math.max(...values)/100)*100;
+ const X=x=>95+(x-ML.N[0])/(ML.N.at(-1)-ML.N[0])*870,Y=t=>248-210*((log?Math.log10(t):t)-lo)/(hi-lo),fmt=n=>n.toLocaleString('pt-BR',{maximumSignificantDigits:8});
+ let s='<svg viewBox="0 0 1000 292" role="img" aria-label="Evolução do tempo de cálculo em segundos até a dimensão '+n+' por '+n+'"><text x="95" y="17" font-size="13" fill="currentColor">Tempo de cálculo (s) · menor é melhor</text>';
+ const ticks=log?Array.from({length:hi-lo+1},(_,i)=>10**(lo+i)):Array.from({length:6},(_,i)=>hi*i/5);
+ for(const t of ticks)s+='<path d="M95 '+Y(t)+' H965" stroke="var(--line)"/><text x="88" y="'+(Y(t)+4)+'" text-anchor="end" font-size="12" fill="currentColor">'+fmt(t)+'</text>';
+ for(const x of ML.N)s+='<text x="'+X(x)+'" y="266" text-anchor="middle" font-size="12" fill="currentColor">'+fmt(x)+'</text>';
+ s+='<text x="530" y="286" text-anchor="middle" font-size="13" fill="currentColor">Dimensão da matriz quadrada (N × N)</text><path d="M'+X(n)+' 28 V248" stroke="currentColor" stroke-dasharray="4 5" opacity=".5"/>';
+ keys.forEach((k,i)=>{
+  const col=palette[i],history=ML.raceHistory(k,n),samples=[history[0]];
+  for(let j=1;j<history.length;j++){const a=history[j-1],b=history[j],steps=log?12:1;for(let z=1;z<=steps;z++){const p=z/steps;samples.push({n:a.n+(b.n-a.n)*p,t:a.t+(b.t-a.t)*p});}}
+  s+='<polyline class="race-series" data-series="'+k+'" fill="none" stroke="'+col+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" points="'+samples.map(p=>X(p.n)+','+Y(p.t)).join(' ')+'"/>';
+  for(const p of history){s+='<circle class="'+(p.measured?'race-measured-point':'race-interpolated-point')+'" data-series="'+k+'" data-n="'+p.n+'" cx="'+X(p.n)+'" cy="'+Y(p.t)+'" r="'+(p.n===n?5:2.8)+'" fill="'+(p.measured?col:'var(--panel)')+'" stroke="'+col+'" stroke-width="1.5"><title>'+k+' · '+fmt(p.n)+' × '+fmt(p.n)+' · '+fmt(p.t)+' s · '+(p.measured?'medido':'interpolação visual')+'</title></circle>';}
+ });
+ return s+'</svg>';
+};
 ML.add('Corrida e ranking',v=>{
- v.innerHTML=ML.heading('Corrida das linguagens','Ranking por TCS (s) · animação dos dados medidos com interpolação visual entre dimensões.')+'<div class="controls race-controls"><label for="raceN">Dimensão</label><input type="range" id="raceN" min="100" max="3000" step="1" value="3000"><output id="raceLabel" for="raceN">3.000</output><button id="play">Reproduzir</button><button id="stop">Pausar</button><button id="race-reset">Reiniciar</button></div><div id="race" class="card race-card"><div class="race-head"><h2 id="race-title"></h2><span id="race-kind" class="race-kind"></span></div><p id="race-reference" class="muted"></p><div id="race-list"></div><small class="race-note">Entre os 10 pontos medidos, os tempos são interpolados linearmente apenas para animação; não são resultados experimentais.</small></div>';
+ v.innerHTML=ML.heading('Corrida das linguagens','Ranking por TCS (s) · animação dos dados medidos com interpolação visual entre dimensões.')+'<div class="controls race-controls"><label for="raceN">Dimensão</label><input type="range" id="raceN" min="100" max="3000" step="1" value="3000"><output id="raceLabel" for="raceN">3.000</output><button id="play">Reproduzir</button><button id="stop">Pausar</button><button id="race-reset">Reiniciar</button><div class="race-mode-switch" role="group" aria-label="Tipo de gráfico"><button id="race-bars" aria-pressed="true">Barras</button><button id="race-lines" aria-pressed="false">Linhas</button></div></div><div id="race" class="card race-card"><div class="race-head"><h2 id="race-title"></h2><span id="race-kind" class="race-kind"></span></div><p id="race-reference" class="muted"></p><div id="race-list"></div><div id="race-line-panel" hidden><div class="race-line-tools"><select id="race-scale" aria-label="Escala do gráfico de linhas"><option value="linear">Escala linear</option><option value="log" selected>Escala logarítmica</option></select><p id="race-scale-note"></p></div><div id="race-line-plot" class="scientific-plot"></div><div id="race-line-legend"></div></div><small class="race-note">Entre os 10 pontos medidos, os tempos são interpolados linearmente apenas para animação; não são resultados experimentais.</small></div>';
  const slider=ML.el('raceN'),list=ML.el('race-list'),play=ML.el('play'),stop=ML.el('stop'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const rows=new Map(),keys=Object.keys(ML.TCS);
  for(const [i,key] of keys.entries()){
@@ -18,14 +41,18 @@ ML.add('Corrida e ranking',v=>{
   row.querySelector('.bar').style.background=palette[i];list.append(row);
   rows.set(key,{row,name:row.querySelector('b'),time:row.querySelector('.race-time'),bar:row.querySelector('.bar'),pct:row.querySelector('.race-pct')});
  }
- let current=3000,frame=null,mode='idle',lastOrder='',animations=new Map(),lastN=null;
+ let current=3000,frame=null,mode='idle',lastOrder='',animations=new Map(),lastN=null,chartMode='bars';
  const duration=11000,fmtN=n=>n.toLocaleString('pt-BR'),fmtPct=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ function drawLines(n,rank){const log=ML.el('race-scale').value==='log';ML.el('race-scale-note').textContent=ML.scaleExplanations[log?'log':'linear']+' A escala não altera os dados medidos.';ML.el('race-line-plot').innerHTML=ML.raceLineSvg(n,log);const vals=new Map(rank);ML.el('race-line-legend').innerHTML=keys.map((k,i)=>'<div class="race-legend-item"><span style="background:'+palette[i]+'"></span><b>'+k+'</b><small>'+ML.fmt(vals.get(k))+' s</small></div>').join('');}
+ function setChart(next){chartMode=next;list.hidden=next==='lines';ML.el('race-line-panel').hidden=next!=='lines';ML.el('race-bars').setAttribute('aria-pressed',String(next==='bars'));ML.el('race-lines').setAttribute('aria-pressed',String(next==='lines'));lastN=null;draw(current,false);}
+ ML.el('race-bars').onclick=()=>setChart('bars');ML.el('race-lines').onclick=()=>setChart('lines');ML.el('race-scale').onchange=()=>{lastN=null;draw(current,false);};
  function draw(value,animate=true){
   current=Math.max(100,Math.min(3000,value));const n=Math.round(current);if(n===lastN)return;lastN=n;
   const {rank,measured}=ML.raceAt(n),best=rank[0][1],order=rank.map(x=>x[0]).join('|');
   ML.el('raceLabel').textContent=fmtN(n);ML.el('race-title').textContent='Velocidade relativa · N = '+fmtN(n);
   const kind=ML.el('race-kind');kind.textContent=measured?'Ponto medido':'Interpolação visual';kind.dataset.measured=String(measured);
   ML.el('race-reference').textContent='Referência de 100%: '+rank[0][0]+' ('+ML.fmt(best)+' s). Menor TCS ÷ TCS da linguagem × 100.';
+  if(chartMode==='lines'){ML.el('race-title').textContent='Evolução do tempo de cálculo · N = '+fmtN(n);ML.el('race-reference').textContent='Dimensão atual: '+fmtN(n)+' × '+fmtN(n)+' · menor TCS: '+rank[0][0]+' ('+ML.fmt(best)+' s).';drawLines(n,rank);return;}
   if(order!==lastOrder){
    const previous=new Map();if(lastOrder&&animate&&!reduced.matches)for(const [key,item] of rows)previous.set(key,item.row.getBoundingClientRect().top);
    for(const [key] of rank){const item=rows.get(key);animations.get(key)?.cancel();list.append(item.row);}

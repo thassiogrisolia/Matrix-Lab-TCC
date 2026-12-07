@@ -29,3 +29,6 @@ Retrato editado por IA escolhido pelo apresentador, recortado e armazenado local
 
 ## V1.0.19 — Abertura
 Distingue quatro linguagens do estudo-base e três linguagens incorporadas na extensão, totalizando sete linguagens e nove configurações experimentais. C e C++ com -O3 são variantes de compilação. Dimensões e dados científicos preservados.
+
+## V1.0.21 — Corrida e ranking
+Alterna entre barras de velocidade relativa e linhas animadas de TCS em segundos. Mesmas nove configurações, cores e controles. Eixos fixos, escala linear/logarítmica nas linhas, pontos medidos e interpolação visual explicitamente diferenciados. Nenhum valor experimental alterado.
