@@ -25,9 +25,15 @@ jobs:
         id: package
         run: |
           set -euo pipefail
+          # Reject non-private maintainer email metadata without printing addresses.
+          if ! git show -s --format='%ae%n%ce' HEAD | awk 'BEGIN { ok=1; count=0 } { count++; if ($0 !~ /@users[.]noreply[.]github[.]com$/ && $0 != "noreply@github.com") ok=0 } END { exit !(ok && count==2) }'; then
+            echo '::error::Commit email privacy check failed; use the GitHub noreply address.'
+            exit 1
+          fi
+          echo 'Commit email privacy check passed.'
           find src -name '*.js' -print0 | xargs -0 -n1 node --check
           node tests/check.cjs
-          npm install --no-save --no-package-lock playwright
+          npm install --no-save --no-package-lock playwright@1.65.2
           node -p "'Playwright version: '+require('playwright/package.json').version"
           npx playwright install chromium --with-deps
           node tests/layout.cjs
@@ -78,9 +84,9 @@ jobs:
             if [ "$actual" = "$GITHUB_SHA" ]; then
               root="https://thassiogrisolia.github.io/Matrix-Lab-TCC"
               html="$(curl -fsSL --max-time 10 "$root/?revision=$GITHUB_SHA&attempt=$i" || true)"
-              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.1.0" || true)"
-              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.1.0" || true)"
-              if grep -Fq 'src/styles.css?v=1.1.0' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
+              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.1.1" || true)"
+              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.1.1" || true)"
+              if grep -Fq 'src/styles.css?v=1.1.1' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
                 echo "Public versioned mobile CSS and JS verified."
                 exit 0
               fi

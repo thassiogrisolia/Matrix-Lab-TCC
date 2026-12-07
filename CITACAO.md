@@ -4,7 +4,7 @@ As referências abaixo distinguem o recurso didático, a monografia de extensão
 
 ## Plataforma (edição pública)
 
-SILVA, Thassio Arthur Grisolia Vaz e. **Matrix Lab: edição acadêmica pública**. Versão 1.1.0. Alto Araguaia, 2026. Recurso didático complementar ao TCC. Disponível em: https://thassiogrisolia.github.io/Matrix-Lab-TCC/. Código: https://github.com/thassiogrisolia/Matrix-Lab-TCC.
+SILVA, Thassio Arthur Grisolia Vaz e. **Matrix Lab: edição acadêmica pública**. Versão 1.1.1. Alto Araguaia, 2026. Recurso didático complementar ao TCC. Disponível em: https://thassiogrisolia.github.io/Matrix-Lab-TCC/. Código: https://github.com/thassiogrisolia/Matrix-Lab-TCC.
 
 ## Monografia da extensão
 

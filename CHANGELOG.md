@@ -1,5 +1,13 @@
 # Histórico de versões — Matrix Lab
 
+## V1.1.1 — Transparência ética e proteção de novas contribuições (07/12/2026)
+
+- Identificação expressa do ChatGPT (OpenAI), distinção entre assistência à plataforma e à preparação da monografia, com preservação da autoria e da proveniência científica.
+- Registro da confirmação do mantenedor quanto às autorizações de uso e republicação dos retratos atuais no contexto acadêmico; direitos de terceiros preservados.
+- Verificação automatizada dos metadados de autoria dos novos commits antes de publicar, sem imprimir endereços pessoais.
+- Fixação do Playwright na versão 1.65.2, previamente validada.
+- Histórico anterior e arquivos experimentais preservados. A declaração de autorização registra confirmação posterior do mantenedor, não altera retroativamente o registro da auditoria anterior.
+
 ## V1.1.0 — Edição Acadêmica Pública (07/12/2026)
 
 - Adequação pós-defesa para consulta de estudantes, com README acadêmico, orientações de citação, condições de uso e transparência sobre assistência de IA.
