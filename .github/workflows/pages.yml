@@ -75,9 +75,9 @@ jobs:
             if [ "$actual" = "$GITHUB_SHA" ]; then
               root="https://thassiogrisolia.github.io/Matrix-Lab-TCC"
               html="$(curl -fsSL --max-time 10 "$root/?revision=$GITHUB_SHA&attempt=$i" || true)"
-              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.0.26" || true)"
-              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.0.26" || true)"
-              if grep -Fq 'src/styles.css?v=1.0.26' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
+              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.0.27" || true)"
+              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.0.27" || true)"
+              if grep -Fq 'src/styles.css?v=1.0.27' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
                 echo "Public versioned mobile CSS and JS verified."
                 exit 0
               fi

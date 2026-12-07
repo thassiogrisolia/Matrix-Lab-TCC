@@ -29,18 +29,13 @@ const committeePeople=[
     "name": "Prof. Me. Wesley Barbosa Thereza",
     "role": "Membro titular",
     "title": "Mestre em Ciência da Computação — UFSCar",
-    "form": "Mestrado pela UFSCar (2004), com dissertação sobre especificação de aplicações multimídia com suporte à qualidade de serviço. Graduação em Ciência da Computação pela PUC Goiás (2001).",
+    "form": "Mestrado em Ciência da Computação pela UFSCar (2004). Dissertação: Ambiente para especificação de aplicações multimídia com suporte de qualidade de serviço, sob orientação de Sérgio Donizetti Zorzo. Graduação em Ciência da Computação pela PUC Goiás (2001).",
     "work": "Professor da Educação Superior na UNEMAT, Campus Universitário de Alto Araguaia.",
     "areas": "Sistemas distribuídos e redes, qualidade de serviço, multimídia, redes sem fio, tecnologia social e informática na educação.",
     "lattes": "5509610744649925",
     "source": "https://sigaa.unemat.br/sigaa/public/docente/portal.jsf?siape=108777004",
-    "extra": [
-      {
-        "label": "Catálogo de dissertações UFSCar",
-        "url": "https://repositorio.ufscar.br/browse/dateissued?startsWith=2004-08-16"
-      }
-    ],
-    "note": "Formação e áreas de atuação confirmadas no perfil pessoal do SIGAA; dissertação identificada no catálogo da UFSCar. O link anterior remetia ao perfil de outro docente e foi removido."
+    "extra": [],
+    "note": "Formação e áreas de atuação confirmadas no perfil pessoal do SIGAA. Dissertação de 2004 registrada pela UFSCar; endereço individual do trabalho não confirmado, portanto não incluído. O Lattes é indicado pelo próprio SIGAA."
   },
   {
     "key": "adriana",
