@@ -512,3 +512,24 @@ body:has(.academic-opening) main{gap:10px;padding:12px 18px 12px 8px}
 }
 @media (max-width:360px){aside header small{font-size:9px}#mobile-stage{font-size:12px}.mobile-stage-controls{grid-template-columns:34px minmax(0,1fr) 34px}}
 @media (max-width:1000px) and (orientation:landscape) and (hover:none) and (pointer:coarse){aside{position:static}html{scroll-padding-top:0}}
+
+/* Etapa 6: em telas largas e baixas, o texto acompanha o diagrama ao lado. */
+@media (min-width: 1000px) and (max-height: 720px) {
+  .architecture-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  .architecture-panel .architecture-tabs,
+  .architecture-panel .architecture-note {
+    grid-column: 1 / -1;
+  }
+  .architecture-panel .architecture-tabs,
+  .architecture-panel .architecture-flow {
+    width: 100%;
+  }
+  .architecture-panel .architecture-explanation {
+    align-self: center;
+  }
+}
