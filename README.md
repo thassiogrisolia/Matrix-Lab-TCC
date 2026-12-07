@@ -23,3 +23,6 @@ Remove o título interno do balão de observação, preservando o texto e o bot�
 
 ## V1.0.17 — Agradecimentos
 Etapa independente antes do encerramento, com reconhecimento a Marcos Adriano Silva David, perfil expansível, LinkedIn público, GitHub associado à autoria no repositório acadêmico e referência à monografia. Retrato ainda não confirmado; iniciais provisórias. Mantém funcionamento offline.
+
+## V1.0.18 — Agradecimentos
+Retrato editado por IA escolhido pelo apresentador, recortado e armazenado localmente para uso offline. Texto ajustado para reconhecer o incentivo diário ao fim dessa jornada.

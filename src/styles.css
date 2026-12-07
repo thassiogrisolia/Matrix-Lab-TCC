@@ -248,3 +248,6 @@ nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,tran
 
 /* V1.0.17 — acknowledgments with expandable academic profile */
 .thanks-panel{max-width:850px;margin:12px auto}.thanks-person{padding:0;margin:0;overflow:hidden;background:color-mix(in srgb,var(--panel) 75%,var(--bg))}.thanks-person .committee-summary{text-align:center;padding:18px}.thanks-person .person-head{flex-direction:column;gap:10px;min-height:0}.thanks-avatar{display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--accent);font-size:28px;font-weight:700;width:92px;height:92px;border-radius:50%}.thanks-person .person-head h2{margin:0 0 4px;font-size:clamp(18px,2.2vw,25px)}.thanks-person .committee-action{justify-content:center;gap:8px}.thanks-message{border-top:1px solid var(--line);margin-top:18px;padding:12px 14px 0;text-align:center}.thanks-message p{font-size:clamp(15px,1.5vw,20px);line-height:1.65;margin:0;color:var(--ink)}.thanks-person .committee-expanded small{font-size:11px;margin-top:12px}
+
+/* V1.0.18 — approved portrait, local/offline */
+.thanks-person .thanks-portrait{display:block;object-fit:cover;width:112px;height:112px;border:2px solid var(--line);border-radius:50%}
