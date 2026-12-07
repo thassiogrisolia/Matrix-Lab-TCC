@@ -5,7 +5,7 @@ const mobile=matchMedia('(max-width:760px), (max-width:1000px) and (hover:none) 
 const mobileStage=ML.el('mobile-stage'),mobilePrev=ML.el('mobile-prev'),mobileNext=ML.el('mobile-next'),mobileSection=ML.el('mobile-section');
 const indicator=document.createElement('div');indicator.className='nav-indicator';indicator.setAttribute('aria-hidden','true');nav.append(indicator);
 ML.orderPresentation();
-nav.setAttribute('aria-label','Etapas da defesa');
+nav.setAttribute('aria-label','Etapas de estudo');
 let stage=0;
 const sectionByStage=[];
 for(const group of ML.presentationSections){

@@ -28,6 +28,7 @@ jobs:
           find src -name '*.js' -print0 | xargs -0 -n1 node --check
           node tests/check.cjs
           npm install --no-save --no-package-lock playwright
+          node -p "'Playwright version: '+require('playwright/package.json').version"
           npx playwright install chromium --with-deps
           node tests/layout.cjs
           node tests/mobile.cjs
@@ -36,6 +37,8 @@ jobs:
           cp -r src site/
           printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
           test -s site/index.html
+          test ! -e site/src/assets/thanks/marcos.webp
+          test -z "$(find site/src/assets -name '*-original.webp' -print)"
           test -z "$(find site -type l -o -type f -links +1)"
           du -sh site
           find site -type f | sort
@@ -75,9 +78,9 @@ jobs:
             if [ "$actual" = "$GITHUB_SHA" ]; then
               root="https://thassiogrisolia.github.io/Matrix-Lab-TCC"
               html="$(curl -fsSL --max-time 10 "$root/?revision=$GITHUB_SHA&attempt=$i" || true)"
-              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.0.30" || true)"
-              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.0.30" || true)"
-              if grep -Fq 'src/styles.css?v=1.0.30' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
+              css="$(curl -fsSL --max-time 10 "$root/src/styles.css?v=1.1.0" || true)"
+              js="$(curl -fsSL --max-time 10 "$root/src/app.js?v=1.1.0" || true)"
+              if grep -Fq 'src/styles.css?v=1.1.0' <<<"$html" && grep -Fq 'V1.0.25 — mobile navigation' <<<"$css" && grep -Fq 'mobileStage.onchange' <<<"$js"; then
                 echo "Public versioned mobile CSS and JS verified."
                 exit 0
               fi

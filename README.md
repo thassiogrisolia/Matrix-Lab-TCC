@@ -1,61 +1,56 @@
-# Matrix Lab — Defesa de TCC
-UNEMAT · Thassio Arthur Grisolia Vaz e Silva.
+# Matrix Lab — Edição Acadêmica Pública
 
-Aplicação modular estática, sem bibliotecas externas. Abra index.html diretamente, inclusive offline. Branch única main. O GitHub Pages só publica depois dos testes. Os dados TCS e TAM correspondem às tabelas 4–7 da monografia e foram reconciliados com os CSVs originais em 07/12/2026. O Scientific Replay apresenta TDM apenas quando medido. Retratos fornecidos pelo autor, com autorização de republicação informada, armazenados localmente em src/assets/committee para uso offline.
+**Recurso didático interativo de Licenciatura Plena em Computação — UNEMAT, Campus Universitário de Alto Araguaia.**
 
-## Windows
-Após publicação no Pages, clone o repositório em C:\Matrix_Lab_TCC\Aplicacao e execute Sync\install.ps1. O sincronizador verifica a revisão publicada a cada 30 s, atualiza apenas por fast-forward com árvore limpa e registra a revisão anterior. O arquivo C:\Matrix_Lab_TCC\Sync\DEFESA.lock pausa atualizações. Remova-o para retomar. Abra index.html; recarregue a página manualmente após atualização. Logs em Logs. Para congelar a versão, pare também a tarefa MatrixLabSync antes da apresentação. Não há execução de benchmarks ao vivo.
+[**Acessar a plataforma**](https://thassiogrisolia.github.io/Matrix-Lab-TCC/) · [Histórico de versões](CHANGELOG.md) · [Citação](CITACAO.md) · [Condições de uso](LICENSE.md)
 
-## V1.0.4 — Retratos da banca
-Quatro fotos importadas do Lattes, com arquivos anteriores preservados como `*-original.webp`. O carrossel mostra Lattes primeiro e permite alternar quando existe uma alternativa: Adriana (LinkedIn informado no levantamento), Lucas e Elton (foto fornecida, origem não confirmada). Wesley tem uma única foto de perfil exibida; o retrato anterior de capa permanece arquivado. Nenhuma imagem depende de internet durante a apresentação.
+## Sobre o trabalho
 
-## V1.0.11 — Scientific Replay
-Substitui o terminal didático por consulta offline aos 90 registros agregados dos nove CSVs originais em `out/teste_thassio_final/`, revisão 1a4c4e7927cb8d524d198a7c7b962eee5d38181b de Lucas-Sperotto/matrix-multiplication-benchmark. A revisão de código indicada no manifesto é 6cf7c2534d7de638891d5b26433f6d3454f2ab8d. Cópias originais, manifesto, dados do sistema e licença estão em `src/assets/replay/`; dados também embutidos para funcionamento file://. Comandos extraídos do script original, não logs. TDM zero no CSV de Java/Python/Julia/Elixir é apresentado como não medido. Gráficos anteriores continuam com valores arredondados da monografia; não foram alterados nesta versão. Não são geradas repetições individuais nem novos benchmarks.
+**Eficiência Multilíngue em Cálculo Numérico: Uma Análise Comparativa de Rust, Julia e Elixir na Multiplicação de Matrizes.**
 
-## V1.0.12 — Apresentação
-Balão de fala recolhível no Scientific Replay e transição de saída/entrada ancorada no item selecionado, com cancelamento de cliques superpostos e suporte a movimento reduzido. Os dados experimentais permanecem inalterados.
+Autor: Thassio Arthur Grisolia Vaz e Silva. Orientador: Prof. Me. Lucas Kriesel Sperotto. Defesa realizada em 7 de dezembro de 2026.
 
-## V1.0.13 — Banca examinadora
-Hierarquia institucional: orientador centralizado, titulares lado a lado e suplente horizontal. Perfis e retratos preservados; seleção individual em acordeão e controles para expandir/recolher todos. Nota de apresentação do Scientific Replay redigida como observação acadêmica.
+O Matrix Lab foi desenvolvido em dezembro de 2026 como apoio didático à defesa e disponibilizado posteriormente para consulta acadêmica. Não é o repositório original dos experimentos, nem substitui a monografia. A pesquisa amplia o estudo de Marcos Adriano Silva David, aprovado em junho de 2026. A sessão experimental analisada na extensão foi registrada em 7 de outubro de 2026 no repositório acadêmico de Sperotto, David e Silva.
 
-## V1.0.14 — Observação
-Remove o título interno do balão de observação, preservando o texto e o botão de mostrar/ocultar.
+## Escopo e recursos
 
-## V1.0.17 — Agradecimentos
-Etapa independente antes do encerramento, com reconhecimento a Marcos Adriano Silva David, perfil expansível, LinkedIn público, GitHub associado à autoria no repositório acadêmico e referência à monografia. Retrato ainda não confirmado; iniciais provisórias. Mantém funcionamento offline.
+| Escopo | Descrição |
+| --- | --- |
+| Linguagens | C, C++, Java, Python, Rust, Julia e Elixir |
+| Configurações | Nove, incluindo variantes C e C++ com -O3 |
+| Dimensões | Dez matrizes quadradas de 100 a 3.000 elementos por lado |
+| Protocolo | Uma rodada de aquecimento e dez repetições medidas por configuração e dimensão |
+| Evidência disponível | 90 registros agregados; 50 registros com TDM medido |
 
-## V1.0.18 — Agradecimentos
-Retrato editado por IA escolhido pelo apresentador, recortado e armazenado localmente para uso offline. Texto ajustado para reconhecer o incentivo diário ao fim dessa jornada.
+A plataforma reúne 14 módulos em cinco seções: contextualização, fundamentação teórica, metodologia experimental, resultados e análise, e conclusão. Inclui laboratório de matrizes, complexidade, arquitetura, pseudocódigo, Scientific Replay, gráficos, corrida comparativa e mapa de calor. A aplicação funciona no navegador, em desktop e celular, e pode ser consultada offline após obter os arquivos.
 
-## V1.0.19 — Abertura
-Distingue quatro linguagens do estudo-base e três linguagens incorporadas na extensão, totalizando sete linguagens e nove configurações experimentais. C e C++ com -O3 são variantes de compilação. Dimensões e dados científicos preservados.
+## Como utilizar
 
-## V1.0.21 — Corrida e ranking
-Alterna entre barras de velocidade relativa e linhas animadas de TCS em segundos. Mesmas nove configurações, cores e controles. Eixos fixos, escala linear/logarítmica nas linhas, pontos medidos e interpolação visual explicitamente diferenciados. Nenhum valor experimental alterado.
+1. Abra a [versão pública](https://thassiogrisolia.github.io/Matrix-Lab-TCC/).
+2. Para consulta offline, clone ou baixe o repositório e abra `index.html` diretamente. Nenhum servidor, instalação de dependências ou cadastro é necessário.
+3. Explore as etapas, altere dimensões e configurações e consulte as fontes originais. O Scientific Replay consulta dados históricos; não executa as linguagens nem gera novas medições.
 
-## V1.0.22 — Abertura institucional
-Aplica a proposta A aprovada: instituição, título, identificação centralizada do discente, contribuição científica e indicadores 7/9/10. Retrato circular reservado (sem foto artificial). Configurações e dimensões completas permanecem consultáveis. Temas claro e escuro preservados.
+## Proveniência e interpretação dos resultados
 
-## V1.0.23 — Sequência da defesa
-Os mesmos 14 módulos agora seguem cinco seções no menu: Contextualização, Fundamentação teórica, Metodologia experimental, Resultados e análise e Conclusão. Ordem única validada contra os módulos registrados; navegação anterior/próximo, teclado e animações mantidas.
+- [Repositório acadêmico original](https://github.com/Lucas-Sperotto/matrix-multiplication-benchmark)
+- [CSV e manifesto da sessão experimental](https://github.com/Lucas-Sperotto/matrix-multiplication-benchmark/tree/1a4c4e7927cb8d524d198a7c7b962eee5d38181b/out/teste_thassio_final)
+- [Script da revisão indicada no manifesto](https://github.com/Lucas-Sperotto/matrix-multiplication-benchmark/blob/6cf7c2534d7de638891d5b26433f6d3454f2ab8d/run_all.sh)
+- [Proveniência local e ressalvas](src/assets/replay/SOURCE.md)
 
-## V1.0.24 — Responsividade mobile
-Correções restritas ao modo mobile (até 760 px ou dispositivo touch/coarse até 1000 px). Matrizes empilhadas, seis marcos visíveis, navegação horizontal local, controles e perfis adaptados, gráficos/tabelas com rolagem contida. Testes Playwright percorrem os 14 módulos nos dois temas, com tamanhos de tela de 320 a 430 px e telefone em paisagem. Layout e dados desktop preservados.
+Os nove CSVs locais e os dados embutidos foram comparados aos originais. TCS é exibido em segundos; TAM e TDM, em milissegundos, quando medidos. As diferenças de TCS e TAM entre gráficos e registros originais limitam-se ao arredondamento da monografia. As curvas interpoladas são representações visuais, não medições adicionais.
 
-## V1.0.25 — Segunda revisão mobile
-Menu horizontal substituído por seletor nativo agrupado em cinco seções e botões anterior/próximo, com cabeçalho compacto. Linha do tempo vertical, matrizes empilhadas e gráficos completos na largura da tela; somente tabelas largas mantêm rolagem horizontal local. CSS e JS com URLs versionadas para evitar reaproveitamento de cache antigo. Testes reforçados para dimensões reais da viewport, conteúdo interno, interação e navegação mobile com animações normais; verificação de arquivos públicos após deploy. Desktop preservado.
+O estudo compara implementações concretas em uma sessão WSL 2. Não estabelece uma hierarquia universal de linguagens, não isola causalmente compiladores ou modelos de memória e não permite testes de significância sem os tempos individuais. Os comandos do replay representam o script e os parâmetros documentados, não o histórico literal do terminal. O manifesto informa uma revisão de código, sem comprovar que a árvore de trabalho estava limpa. O relatório original contém uma identificação inconsistente da versão do Windows hospedeiro; a ressalva está documentada sem modificar os artefatos originais.
 
-## V1.0.26 — Auditoria de fontes e dados
-Perfis institucionais conferidos individualmente. Corrigido o link atribuído a Wesley; fontes complementares de Lucas e Adriana identificadas; Elton tem cadastro institucional e portal individual indisponível na consulta. Links profissionais não confirmados omitidos. Monografias de David e Silva consultadas. Os nove CSVs embutidos coincidem byte a byte com os arquivos na revisão 1a4c4e7927cb8d524d198a7c7b962eee5d38181b; manifesto e system_info coincidem em conteúdo JSON. O script na revisão 6cf7c2534d7de638891d5b26433f6d3454f2ab8d foi localizado. 90 pares TCS/TAM reconciliados: erros absolutos máximos 0,0005 s e 0,000489 ms. TDM medido em 50 registros; ausente em 40. Nenhum resultado alterado. Não há verificação de repetições individuais, nem validação integral dos currículos Lattes, nem revisão exaustiva das referências bibliográficas de toda a monografia.
+## Transparência, créditos e privacidade
 
-## V1.0.27 — Fonte de Wesley
-Retirado o endereço de navegação por data da UFSCar, que não aponta para a dissertação individual. Mantidos perfil pessoal SIGAA (108777004) e identificador Lattes (5509610744649925). Título da dissertação e orientação corroborados pelo registro bibliográfico da UFSCar, sem adicionar URL individual não confirmada. Retrato atual de Marcos preservado até obtenção da fotografia original do LinkedIn.
+A plataforma de apresentação foi desenvolvida com assistência de IA generativa, incluindo apoio à implementação, revisão de interface e documentação. Isso não substitui os créditos do estudo-base, a autoria acadêmica, as fontes originais ou as exigências institucionais de declaração de uso de ferramentas na monografia. Não se atribui à plataforma a produção das medições históricas. Os pseudocódigos são ilustrações didáticas.
 
-## V1.0.28 — LinkedIn da banca
-Restaurados os quatro endereços profissionais anteriores, sem retirar Lattes ou fontes acadêmicas. Lucas e Elton encontrados em resultados públicos; Wesley e Adriana mantidos com indicação explícita de não revalidação. Nenhuma informação curricular adicional ou fotografia alterada.
+A edição pública reduz informações pessoais não necessárias à pesquisa. Os retratos atuais são apresentados exclusivamente no contexto acadêmico; as permissões de reutilização das imagens são distintas das do software. A autorização individual de republicação não foi verificada independentemente nesta revisão. Não há formulário de coleta de dados ou telemetria própria na aplicação; o serviço de hospedagem está sujeito às políticas do GitHub.
 
-## V1.0.29 — Fotografia dos agradecimentos
-Substituído o retrato anteriormente editado por IA pela fotografia original do LinkedIn de Marcos fornecida pelo apresentador em 07/12/2026. Redimensionamento convencional de 400 × 400 para 180 × 180 WebP, sem alteração facial. Recorte circular por CSS, armazenamento local/offline, URL nova para evitar cache. Versão anterior preservada no histórico. O texto de agradecimento permanece inalterado.
+## Reutilização e citação
 
-## V1.0.30 — Retrato do discente e LLVM
-Foto original fornecida pelo discente, recortada de (0,290) a (500,790) e redimensionada para WebP 180 × 180 sem reconstrução facial. Inserida na abertura no cartão circular já existente, com funcionamento offline. Todas as três ocorrências de LLVM na interface de arquitetura receberam a explicação completa solicitada. Testes de integridade da fotografia, carregamento desktop/mobile e terminologia. Preservados os resultados científicos, demais fotografias e módulos.
+Consulte [CITACAO.md](CITACAO.md) para atribuição da plataforma, da monografia e do benchmark original. A licença MIT do código e documentação originais está preservada em [src/assets/replay/LICENSE.txt](src/assets/replay/LICENSE.txt). Ela não licencia automaticamente o Matrix Lab ou fotografias de terceiros. Veja [LICENSE.md](LICENSE.md).
+
+## Desenvolvimento e validação
+
+O código da aplicação é HTML, CSS e JavaScript. O fluxo GitHub Actions verifica a sintaxe, os dados científicos, a navegação e os layouts desktop/mobile antes de publicar. Os scripts de sincronização Windows em `Sync/` são ferramentas opcionais de manutenção legadas da defesa, não são necessários à consulta pública e não integram o site publicado. A descrição do desenvolvimento está em [CHANGELOG.md](CHANGELOG.md).
