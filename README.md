@@ -32,3 +32,6 @@ Distingue quatro linguagens do estudo-base e três linguagens incorporadas na ex
 
 ## V1.0.21 — Corrida e ranking
 Alterna entre barras de velocidade relativa e linhas animadas de TCS em segundos. Mesmas nove configurações, cores e controles. Eixos fixos, escala linear/logarítmica nas linhas, pontos medidos e interpolação visual explicitamente diferenciados. Nenhum valor experimental alterado.
+
+## V1.0.22 — Abertura institucional
+Aplica a proposta A aprovada: instituição, título, identificação centralizada do discente, contribuição científica e indicadores 7/9/10. Retrato circular reservado (sem foto artificial). Configurações e dimensões completas permanecem consultáveis. Temas claro e escuro preservados.
