@@ -17,3 +17,6 @@ Balão de fala recolhível no Scientific Replay e transição de saída/entrada 
 
 ## V1.0.13 — Banca examinadora
 Hierarquia institucional: orientador centralizado, titulares lado a lado e suplente horizontal. Perfis e retratos preservados; seleção individual em acordeão e controles para expandir/recolher todos. Nota de apresentação do Scientific Replay redigida como observação acadêmica.
+
+## V1.0.14 — Observação
+Remove o título interno do balão de observação, preservando o texto e o botão de mostrar/ocultar.
