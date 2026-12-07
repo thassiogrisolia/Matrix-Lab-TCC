@@ -251,3 +251,26 @@ nav button:hover:not(.active){background:color-mix(in srgb,var(--accent) 6%,tran
 
 /* V1.0.18 — approved portrait, local/offline */
 .thanks-person .thanks-portrait{display:block;object-fit:cover;width:112px;height:112px;border:2px solid var(--line);border-radius:50%}
+
+/* V1.0.19 — separate programming languages from experimental configurations */
+.opening-author p{margin:4px 0}
+.opening-author h2{margin:0 0 7px}
+.opening-language-panel{margin-top:12px}
+.opening-language-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.opening-language-title h2{margin:0;font-size:18px}
+.opening-language-title>span{color:var(--accent);font-size:17px}
+.opening-language-title strong{font-size:23px}
+.opening-language-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.opening-language-groups>div{padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.opening-language-groups h3{font-size:15px;margin:5px 0}
+.opening-language-groups small{font-size:10px;letter-spacing:.04em}
+.opening-language-groups .opening-chips{margin:7px 0 0}
+.opening-extension{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.opening-extension .opening-chips span{color:var(--accent);border-color:var(--accent);font-weight:600}
+.opening-experiment-grid{grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.opening-experiment-grid .card{min-width:0}
+.opening-experiment-grid .opening-chips{margin:7px 0;gap:5px}
+.opening-experiment-grid .muted{font-size:12px;line-height:1.4;margin:7px 0 0}
+.opening-config .optimized-config{border-style:dashed;color:var(--accent)}
+@media(min-width:1000px) and (max-height:720px){body:has(.opening-language-panel) main{padding:10px 18px 10px 8px;gap:7px}#view:has(.opening-language-panel){padding:10px 14px}#view:has(.opening-language-panel)>h1{font-size:clamp(24px,2.05vw,33px);margin:0 0 4px}#view:has(.opening-language-panel)>p.muted{margin:0 0 8px;font-size:13px}#view:has(.opening-language-panel) .card{padding:9px 12px}.opening-author h2{font-size:17px}.opening-author p{font-size:12px;margin:2px 0}.opening-language-panel,.opening-experiment-grid{margin-top:8px}.opening-language-groups{margin-top:6px;gap:8px}.opening-language-groups>div{padding:6px 8px}.opening-language-groups .opening-chips span,.opening-experiment-grid .opening-chips span{font-size:11px;padding:4px 6px}.opening-experiment-grid .big{font-size:26px}.opening-experiment-grid h2{font-size:15px;margin:2px 0}}
+@media(max-width:680px){.opening-language-groups,.opening-experiment-grid{grid-template-columns:1fr}}

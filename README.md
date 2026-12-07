@@ -26,3 +26,6 @@ Etapa independente antes do encerramento, com reconhecimento a Marcos Adriano Si
 
 ## V1.0.18 — Agradecimentos
 Retrato editado por IA escolhido pelo apresentador, recortado e armazenado localmente para uso offline. Texto ajustado para reconhecer o incentivo diário ao fim dessa jornada.
+
+## V1.0.19 — Abertura
+Distingue quatro linguagens do estudo-base e três linguagens incorporadas na extensão, totalizando sete linguagens e nove configurações experimentais. C e C++ com -O3 são variantes de compilação. Dimensões e dados científicos preservados.
