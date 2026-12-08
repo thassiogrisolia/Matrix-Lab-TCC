@@ -2,6 +2,8 @@
 
 ## Identidade visual (08/12/2026)
 
+- Compensação da margem adicionada pelo launcher Android: núcleo escuro ampliado de 80% para 99% do diâmetro do recurso, com traços e células azuis maiores; novos nomes de arquivos para evitar cache de atalhos.
+
 - Padronização dos atalhos com moldura circular branca e núcleo preto, mantendo a matriz azul e o cabeçalho interno original. Sem alterações no Career Lab.
 
 - Ícone de matriz 3 × 3 azul sobre fundo preto, aplicado ao cabeçalho, favicon e atalhos móveis. Recursos SVG e PNG locais, sem dependências externas; manifesto com escopo restrito ao Matrix Lab. Conteúdo acadêmico e versão funcional preservados.
