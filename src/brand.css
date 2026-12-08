@@ -1,0 +1,4 @@
+/* Matrix Lab identity: shared with browser and home-screen shortcut. */
+aside header .ml-brand{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.1}
+.ml-brand img{width:30px;height:30px;flex:none;display:block}
+@media(max-width:760px){.ml-brand img{width:25px;height:25px}aside header .ml-brand{gap:5px}}

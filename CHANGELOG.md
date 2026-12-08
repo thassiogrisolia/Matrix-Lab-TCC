@@ -1,5 +1,9 @@
 # Histórico de versões — Matrix Lab
 
+## Identidade visual (08/12/2026)
+
+- Ícone de matriz 3 × 3 azul sobre fundo preto, aplicado ao cabeçalho, favicon e atalhos móveis. Recursos SVG e PNG locais, sem dependências externas; manifesto com escopo restrito ao Matrix Lab. Conteúdo acadêmico e versão funcional preservados.
+
 ## Manutenção de privacidade Git (07/12/2026)
 
 - Substituição de endereço pessoal por endereço privado do GitHub nos metadados de autoria e confirmação dos commits históricos do mantenedor. A reescrita alterou os identificadores dos commits e invalidou uma assinatura anterior, sem alterar o conteúdo, as mensagens, os nomes ou as datas originais. A equivalência das árvores de arquivos e dos metadados preservados foi verificada antes e depois da atualização remota.
