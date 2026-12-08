@@ -2,6 +2,8 @@
 
 ## Identidade visual (08/12/2026)
 
+- Padronização dos atalhos com moldura circular branca e núcleo preto, mantendo a matriz azul e o cabeçalho interno original. Sem alterações no Career Lab.
+
 - Ícone de matriz 3 × 3 azul sobre fundo preto, aplicado ao cabeçalho, favicon e atalhos móveis. Recursos SVG e PNG locais, sem dependências externas; manifesto com escopo restrito ao Matrix Lab. Conteúdo acadêmico e versão funcional preservados.
 
 ## Manutenção de privacidade Git (07/12/2026)
